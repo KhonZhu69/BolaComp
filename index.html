@@ -8,886 +8,733 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --deep: #0a2540;
-  --ocean: #0e4f7a;
-  --teal: #1d7a8a;
-  --aqua: #3cb8c8;
-  --sand: #e8d9bb;
-  --warm: #c8845a;
-  --light: #f4f7fa;
-  --muted: #6b8094;
-  --border: #d0dde8;
-  --white: #ffffff;
-  --text: #0f2133;
-  --sub: #3a5068;
-  --success: #1b7a50;
-  --success-bg: #e8f7ef;
-  --warn-bg: #fef6e8;
-  --warn: #9a6b1a;
-  --radius: 10px;
-  --shadow: 0 2px 12px rgba(10,37,64,0.08);
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --deep:#0a2540;--ocean:#0e4f7a;--teal:#1d7a8a;--aqua:#3cb8c8;
+  --warm:#c8845a;--light:#f4f7fa;--muted:#6b8094;--border:#d0dde8;
+  --white:#ffffff;--text:#0f2133;--sub:#3a5068;
+  --success:#1b7a50;--warn:#9a6b1a;
+  --qp:#5a2d9a;--ql:#f0eaff;--qb:#c8a8f0;
+  --mp:#0e4f7a;--ml:#e0eff9;--mb:#90c8f0;
+  --radius:10px;--shadow:0 2px 12px rgba(10,37,64,0.08);
 }
-
-html { font-size: 15px; }
-body {
-  font-family: 'IBM Plex Sans', sans-serif;
-  background: var(--light);
-  color: var(--text);
-  line-height: 1.6;
-  min-height: 100vh;
-}
-
-/* HEADER */
-.site-header {
-  background: var(--deep);
-  color: white;
-  padding: 0;
-  position: relative;
-  overflow: hidden;
-}
-.header-wave {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 60px;
-  background: var(--light);
-  clip-path: ellipse(60% 100% at 50% 100%);
-}
-.header-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 3rem 2rem 4rem;
-  position: relative;
-  z-index: 1;
-}
-.research-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
-  color: rgba(255,255,255,0.85);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-bottom: 1.2rem;
-}
-.site-header h1 {
-  font-family: 'Crimson Pro', serif;
-  font-size: 2.6rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: white;
-  max-width: 700px;
-  margin-bottom: 0.6rem;
-}
-.site-header .subtitle {
-  font-size: 1rem;
-  color: rgba(255,255,255,0.65);
-  max-width: 600px;
-  font-weight: 300;
-}
-.header-meta {
-  display: flex;
-  gap: 2rem;
-  margin-top: 2rem;
-  flex-wrap: wrap;
-}
-.header-meta span {
-  font-size: 0.82rem;
-  color: rgba(255,255,255,0.5);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.header-meta span b { color: rgba(255,255,255,0.85); font-weight: 500; }
-.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); display: inline-block; }
-
-/* MAIN */
-.main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
-
-/* STATS ROW */
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
-.stat-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.2rem 1.4rem;
-  box-shadow: var(--shadow);
-}
-.stat-card .label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--muted);
-  font-weight: 500;
-  margin-bottom: 0.4rem;
-}
-.stat-card .value {
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--deep);
-  line-height: 1;
-}
-.stat-card .desc {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-top: 0.3rem;
-}
-.stat-card.accent { border-left: 3px solid var(--teal); }
-.stat-card.warm-card { border-left: 3px solid var(--warm); }
-
-/* SECTION TITLES */
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 1.2rem;
-}
-.section-header h2 {
-  font-family: 'Crimson Pro', serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--deep);
-}
-.pill {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-.pill-manual { background: #e0eff9; color: var(--ocean); }
-.pill-llm { background: #e2f4f0; color: var(--success); }
-.pill-compare { background: #f0eafa; color: #5a3ea0; }
-
-/* GRID LAYOUT */
-.compare-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-@media (max-width: 750px) { .compare-grid { grid-template-columns: 1fr; } }
-
-.panel {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.panel-head {
-  padding: 0.9rem 1.3rem;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.panel-head h3 {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--deep);
-  letter-spacing: 0.01em;
-}
-.panel-head .count-badge {
-  background: var(--light);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
-  padding: 2px 8px;
-  border-radius: 20px;
-}
-.panel-body { padding: 1rem 1.3rem; }
-
-/* FACT ITEMS */
-.fact-item {
-  padding: 0.7rem 0;
-  border-bottom: 1px solid #f0f4f8;
-  display: grid;
-  grid-template-columns: 20px 1fr;
-  gap: 10px;
-  align-items: start;
-}
-.fact-item:last-child { border-bottom: none; }
-.fact-num {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  padding-top: 2px;
-}
-.fact-text { font-size: 0.84rem; color: var(--sub); line-height: 1.5; }
-.fact-text strong { color: var(--deep); font-weight: 500; }
-.rel-tag {
-  display: inline-block;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  background: #edf5ff;
-  color: var(--ocean);
-  padding: 1px 6px;
-  border-radius: 4px;
-  margin: 3px 2px 0;
-  border: 1px solid #c5dff5;
-}
-
-/* TRIPLET ITEMS */
-.triplet-item {
-  padding: 0.55rem 0;
-  border-bottom: 1px solid #f0f4f8;
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-.triplet-item:last-child { border-bottom: none; }
-.triplet-src { color: var(--ocean); font-weight: 500; }
-.triplet-rel {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  background: #e8f7ef;
-  color: var(--success);
-  padding: 1px 6px;
-  border-radius: 4px;
-  border: 1px solid #b8e8d0;
-  margin: 0 4px;
-}
-.triplet-tgt { color: var(--sub); }
-
-/* TABS */
-.tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); }
-.tab-btn {
-  padding: 0.6rem 1.3rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted);
-  cursor: pointer;
-  border: none;
-  background: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
-  transition: color 0.15s, border-color 0.15s;
-  font-family: 'IBM Plex Sans', sans-serif;
-}
-.tab-btn:hover { color: var(--teal); }
-.tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-
-/* CHART SECTION */
-.chart-section {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.5rem 1.5rem 1.2rem;
-  margin-bottom: 2.5rem;
-}
-.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-@media (max-width: 700px) { .chart-row { grid-template-columns: 1fr; } }
-.chart-wrap { position: relative; height: 260px; }
-.chart-title { font-size: 0.85rem; font-weight: 600; color: var(--deep); margin-bottom: 1rem; }
-
-/* COMPARISON TABLE */
-.comp-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.82rem;
-  margin-top: 0.5rem;
-}
-.comp-table th {
-  text-align: left;
-  padding: 0.6rem 0.8rem;
-  background: var(--light);
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--border);
-}
-.comp-table td {
-  padding: 0.6rem 0.8rem;
-  border-bottom: 1px solid #f0f4f8;
-  color: var(--sub);
-  vertical-align: top;
-}
-.comp-table tr:last-child td { border-bottom: none; }
-.comp-table .match { background: #edfaf3; }
-.comp-table .miss { background: #fff8ed; }
-.check { color: var(--success); font-weight: 600; }
-.cross { color: #c87a30; font-weight: 600; }
-.partial { color: var(--warn); font-weight: 600; }
-
-/* COVERAGE BARS */
-.cov-row { display: flex; align-items: center; gap: 10px; margin-bottom: 0.7rem; }
-.cov-label { font-size: 0.8rem; color: var(--sub); width: 120px; flex-shrink: 0; }
-.cov-bar-wrap { flex: 1; background: #edf2f7; border-radius: 4px; height: 10px; overflow: hidden; }
-.cov-bar { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
-.cov-pct { font-size: 0.78rem; font-weight: 600; color: var(--deep); width: 36px; text-align: right; }
-
-/* FOOTER */
-.site-footer {
-  background: var(--deep);
-  color: rgba(255,255,255,0.45);
-  text-align: center;
-  padding: 1.5rem;
-  font-size: 0.78rem;
-}
-.site-footer b { color: rgba(255,255,255,0.7); font-weight: 500; }
-
-.section-divider { margin: 2.5rem 0; border: none; border-top: 1px solid var(--border); }
-
-.full-panel {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  margin-bottom: 2.5rem;
-}
-
-.info-box {
-  background: #f0f8ff;
-  border: 1px solid #c5dff5;
-  border-radius: var(--radius);
-  padding: 1rem 1.3rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.84rem;
-  color: var(--ocean);
-  line-height: 1.6;
-}
-.info-box strong { font-weight: 600; }
+html{font-size:15px;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--light);color:var(--text);line-height:1.6;min-height:100vh;}
+.site-header{background:var(--deep);color:white;position:relative;overflow:hidden;}
+.header-wave{position:absolute;bottom:0;left:0;right:0;height:60px;background:var(--light);clip-path:ellipse(60% 100% at 50% 100%);}
+.header-inner{max-width:1100px;margin:0 auto;padding:3rem 2rem 4rem;position:relative;z-index:1;}
+.research-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:1.2rem;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--aqua);display:inline-block;}
+.site-header h1{font-family:'Crimson Pro',serif;font-size:2.6rem;font-weight:600;line-height:1.2;color:white;max-width:700px;margin-bottom:.6rem;}
+.site-header .subtitle{font-size:1rem;color:rgba(255,255,255,0.65);max-width:600px;font-weight:300;}
+.header-meta{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap;}
+.header-meta span{font-size:.82rem;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:5px;}
+.header-meta span b{color:rgba(255,255,255,0.85);font-weight:500;}
+.main{max-width:1100px;margin:0 auto;padding:2.5rem 2rem 4rem;}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow);}
+.stat-card .label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:500;margin-bottom:.4rem;}
+.stat-card .value{font-size:1.8rem;font-weight:600;color:var(--deep);line-height:1;}
+.stat-card .desc{font-size:.78rem;color:var(--muted);margin-top:.3rem;}
+.stat-card.accent{border-left:3px solid var(--teal);}
+.stat-card.warm-card{border-left:3px solid var(--warm);}
+.stat-card.qwen-card{border-left:3px solid var(--qp);}
+.section-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;}
+.section-header h2{font-family:'Crimson Pro',serif;font-size:1.5rem;font-weight:600;color:var(--deep);}
+.pill{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;letter-spacing:.04em;}
+.pill-manual{background:#e0eff9;color:var(--ocean);}
+.pill-llm{background:#e2f4f0;color:var(--success);}
+.pill-compare{background:#f0eafa;color:var(--qp);}
+.pill-qwen{background:var(--ql);color:var(--qp);}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem;}
+@media(max-width:750px){.compare-grid{grid-template-columns:1fr;}}
+.panel{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+.panel-head{padding:.9rem 1.3rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.panel-head h3{font-size:.88rem;font-weight:600;color:var(--deep);}
+.count-badge{background:var(--light);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;}
+.panel-body{padding:1rem 1.3rem;}
+.fact-item{padding:.55rem 0;border-bottom:1px solid #f0f4f8;display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;}
+.fact-item:last-child{border-bottom:none;}
+.fact-num{font-size:11px;font-weight:600;color:var(--muted);padding-top:2px;}
+.fact-text{font-size:.83rem;color:var(--sub);line-height:1.5;}
+.fact-text strong{color:var(--deep);font-weight:500;}
+.rel-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;background:#edf5ff;color:var(--ocean);padding:1px 6px;border-radius:4px;margin:3px 2px 0;border:1px solid #c5dff5;}
+.triplet-item{padding:.42rem 0;border-bottom:1px solid #f0f4f8;font-size:.79rem;line-height:1.4;}
+.triplet-item:last-child{border-bottom:none;}
+.triplet-src{color:var(--ocean);font-weight:500;}
+.triplet-rel-m{font-family:'IBM Plex Mono',monospace;font-size:10px;background:#e8f7ef;color:var(--success);padding:1px 6px;border-radius:4px;border:1px solid #b8e8d0;margin:0 4px;}
+.triplet-rel-q{font-family:'IBM Plex Mono',monospace;font-size:10px;background:var(--ql);color:var(--qp);padding:1px 6px;border-radius:4px;border:1px solid var(--qb);margin:0 4px;}
+.triplet-tgt{color:var(--sub);}
+.model-toggle-wrap{display:flex;align-items:center;gap:0;margin-bottom:1.5rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:4px;width:fit-content;box-shadow:var(--shadow);}
+.model-toggle-btn{padding:.5rem 1.4rem;font-size:.84rem;font-weight:500;border:none;background:none;border-radius:8px;cursor:pointer;transition:all .18s;font-family:'IBM Plex Sans',sans-serif;color:var(--muted);}
+.model-toggle-btn.active-mistral{background:var(--ml);color:var(--mp);font-weight:600;}
+.model-toggle-btn.active-qwen{background:var(--ql);color:var(--qp);font-weight:600;}
+.model-section{display:none;}
+.model-section.active{display:block;}
+.tabs{display:flex;border-bottom:2px solid var(--border);flex-wrap:wrap;}
+.tab-btn{padding:.55rem 1.1rem;font-size:.83rem;font-weight:500;color:var(--muted);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;font-family:'IBM Plex Sans',sans-serif;}
+.tab-btn:hover{color:var(--teal);}
+.tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.chart-section{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem 1.5rem 1.2rem;margin-bottom:2.5rem;}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+@media(max-width:700px){.chart-row{grid-template-columns:1fr;}}
+.chart-wrap{position:relative;height:260px;}
+.chart-title{font-size:.85rem;font-weight:600;color:var(--deep);margin-bottom:1rem;}
+.cov-row{display:flex;align-items:center;gap:10px;margin-bottom:.7rem;}
+.cov-label{font-size:.79rem;color:var(--sub);width:130px;flex-shrink:0;}
+.cov-bar-wrap{flex:1;background:#edf2f7;border-radius:4px;height:10px;overflow:hidden;}
+.cov-bar{height:100%;border-radius:4px;}
+.cov-pct{font-size:.78rem;font-weight:600;color:var(--deep);width:50px;text-align:right;}
+.comp-table{width:100%;border-collapse:collapse;font-size:.78rem;}
+.comp-table th{text-align:left;padding:.55rem .7rem;background:var(--light);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.comp-table td{padding:.5rem .7rem;border-bottom:1px solid #f0f4f8;color:var(--sub);vertical-align:top;}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table .match{background:#f0f9f4;}
+.check{color:var(--success);font-weight:600;}
+.cross{color:#c87a30;font-weight:600;}
+.partial{color:var(--warn);font-weight:600;}
+.model-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;}
+.model-badge.mistral{background:var(--ml);color:var(--mp);border:1px solid var(--mb);}
+.model-badge.qwen{background:var(--ql);color:var(--qp);border:1px solid var(--qb);}
+.mdot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.mdot.m{background:var(--mp);}
+.mdot.q{background:var(--qp);}
+.full-panel{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:2.5rem;}
+.section-divider{margin:2.5rem 0;border:none;border-top:1px solid var(--border);}
+.info-box{background:#f0f8ff;border:1px solid #c5dff5;border-radius:var(--radius);padding:1rem 1.3rem;margin-bottom:1.5rem;font-size:.84rem;color:var(--ocean);line-height:1.6;}
+.info-box.qwen-info{background:var(--ql);border-color:var(--qb);color:var(--qp);}
+.info-box strong{font-weight:600;}
+.site-footer{background:var(--deep);color:rgba(255,255,255,0.45);text-align:center;padding:1.5rem;font-size:.78rem;}
+.site-footer b{color:rgba(255,255,255,0.7);font-weight:500;}
 </style>
 </head>
 <body>
-
 <header class="site-header">
   <div class="header-inner">
-    <div class="research-badge"><span class="dot"></span> Research Paper · Bhola District, Bangladesh</div>
+    <div class="research-badge"><span class="dot"></span> Research Paper &middot; Bhola District, Bangladesh</div>
     <h1>Manual Extraction vs LLM Knowledge Graph Output</h1>
-    <p class="subtitle">A comparative analysis of fact and relationship extraction from the Bhola River fishing community dataset, evaluating three LLM-generated knowledge graphs against hand-coded baseline.</p>
+    <p class="subtitle">Comparing fact and relationship extraction from the Bhola River fishing community dataset across two LLM models &mdash; Mistral 24b (4 prompts) and Qwen 3.6</p>
     <div class="header-meta">
       <span><b>Domain:</b> Fishing Community Livelihoods</span>
       <span><b>Region:</b> Meghna River, Bhola District</span>
-      <span><b>LLM Runs:</b> 3 (Apr 25, Apr 26, M1)</span>
+      <span><b>Models:</b> Mistral 24b &middot; Qwen 3.6</span>
       <span><b>Graph DB:</b> Neo4j</span>
     </div>
   </div>
   <div class="header-wave"></div>
 </header>
-
 <main class="main">
 
-  <!-- STATS ROW -->
-  <div class="stats-row">
-    <div class="stat-card accent">
-      <div class="label">Manual Facts (Lifestyle)</div>
-      <div class="value">17</div>
-      <div class="desc">Hand-coded fact–relationship pairs</div>
+<div class="stats-row">
+  <div class="stat-card accent"><div class="label">Manual (Lifestyle)</div><div class="value">17</div><div class="desc">Hand-coded fact pairs</div></div>
+  <div class="stat-card accent"><div class="label">Manual (Fishing)</div><div class="value">18</div><div class="desc">Tactical knowledge facts</div></div>
+  <div class="stat-card warm-card"><div class="label">Mistral &mdash; P1</div><div class="value">19</div><div class="desc">5 rel types &middot; <strong style="color:#c8845a;">33% accuracy</strong></div></div>
+  <div class="stat-card warm-card"><div class="label">Mistral &mdash; P2</div><div class="value">25</div><div class="desc">14 rel types &middot; <strong style="color:#c8845a;">20% accuracy</strong></div></div>
+  <div class="stat-card warm-card"><div class="label">Mistral &mdash; P3</div><div class="value">22</div><div class="desc">11 rel types &middot; <strong style="color:#c8845a;">30% accuracy</strong></div></div>
+  
+  <div class="stat-card qwen-card"><div class="label">Qwen 3.6 &mdash; P1</div><div class="value">27</div><div class="desc">8 rel types &middot; <strong style="color:#5a2d9a;">40% accuracy</strong></div></div>
+  <div class="stat-card qwen-card"><div class="label">Qwen 3.6 &mdash; P2</div><div class="value">182</div><div class="desc">21 rel types &middot; <strong style="color:#5a2d9a;">83% accuracy</strong></div></div>
+</div>
+
+<div class="chart-section">
+  <div class="section-header" style="margin-bottom:1.5rem;">
+    <h2>Extraction Comparison Overview</h2>
+    <span class="pill pill-compare">Quantitative</span>
+  </div>
+  <div class="chart-row">
+    <div>
+      <div class="chart-title">Total triplets per extraction method</div>
+      <div class="chart-wrap"><canvas id="tripletChart"></canvas></div>
     </div>
-    <div class="stat-card accent">
-      <div class="label">Manual Facts (Fishing)</div>
-      <div class="value">18</div>
-      <div class="desc">Tactical knowledge extraction</div>
-    </div>
-    <div class="stat-card warm-card">
-      <div class="label">LLM Run 1 (Apr 25)</div>
-      <div class="value">19</div>
-      <div class="desc">5 unique relationship types</div>
-    </div>
-    <div class="stat-card warm-card">
-      <div class="label">LLM Run 2 (Apr 26)</div>
-      <div class="value">25</div>
-      <div class="desc">14 unique relationship types</div>
-    </div>
-    <div class="stat-card warm-card">
-      <div class="label">LLM Run M1</div>
-      <div class="value">22</div>
-      <div class="desc">11 unique relationship types</div>
+    <div>
+      <div class="chart-title">Unique relationship types discovered</div>
+      <div class="chart-wrap"><canvas id="relChart"></canvas></div>
     </div>
   </div>
+</div>
 
-  <!-- CHART SECTION -->
-  <div class="chart-section">
-    <div class="section-header" style="margin-bottom:1.5rem;">
-      <h2>Extraction Comparison Overview</h2>
-      <span class="pill pill-compare">Quantitative</span>
-    </div>
-    <div class="chart-row">
-      <div>
-        <div class="chart-title">Total triplets per extraction method</div>
-        <div class="chart-wrap">
-          <canvas id="tripletChart" role="img" aria-label="Bar chart comparing triplet counts across manual and LLM extractions">Manual Lifestyle: 17, Manual Fishing: 18, LLM Apr25: 19, LLM Apr26: 25, LLM M1: 22</canvas>
+
+<!-- ACCURACY METRICS SECTION -->
+<div class="section-header">
+  <h2>Accuracy Metrics vs Manual Baseline</h2>
+  <span class="pill pill-compare">Evaluation</span>
+</div>
+<div class="info-box" style="margin-bottom:1rem;">
+  <strong>Methodology:</strong> Accuracy is measured against the <strong>15 key facts</strong> sampled from the 35-fact manual baseline.
+  Each fact is scored: <strong>Full match (&#10003;) = 1.0</strong>, <strong>Partial match (~) = 0.5</strong>, <strong>Not captured (&ndash;) = 0</strong>.
+  <br>Recall is computed over all 35 manual facts. Precision = matched facts / total triplets produced. F1 = harmonic mean of precision &amp; recall.
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+
+  <!-- Accuracy bar chart -->
+  <div class="panel">
+    <div class="panel-head"><h3>Accuracy Score (vs 15 key facts)</h3></div>
+    <div class="panel-body" style="padding:1.2rem 1.3rem;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.7rem;">
+        <div style="width:100px;font-size:.8rem;color:var(--sub);">Mistral P1</div>
+        <div style="flex:1;background:#edf2f7;border-radius:4px;height:18px;overflow:hidden;position:relative;">
+          <div style="width:33.3%;height:100%;background:#c8845a;border-radius:4px;"></div>
         </div>
+        <div style="width:40px;text-align:right;font-size:.82rem;font-weight:700;color:#c8845a;">33%</div>
       </div>
-      <div>
-        <div class="chart-title">Unique relationship types discovered</div>
-        <div class="chart-wrap">
-          <canvas id="relChart" role="img" aria-label="Bar chart comparing unique relationship types per method">Manual: ~12, LLM Apr25: 5, LLM Apr26: 14, LLM M1: 11</canvas>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.7rem;">
+        <div style="width:100px;font-size:.8rem;color:var(--sub);">Mistral P2</div>
+        <div style="flex:1;background:#edf2f7;border-radius:4px;height:18px;overflow:hidden;">
+          <div style="width:20%;height:100%;background:#b06020;border-radius:4px;"></div>
         </div>
+        <div style="width:40px;text-align:right;font-size:.82rem;font-weight:700;color:#b06020;">20%</div>
       </div>
-    </div>
-  </div>
-
-  <!-- TOPIC COVERAGE -->
-  <div class="full-panel">
-    <div class="panel-head">
-      <h3>Thematic Coverage by Extraction Method</h3>
-      <span class="pill pill-compare">Coverage Analysis</span>
-    </div>
-    <div class="panel-body" style="padding: 1.3rem 1.5rem;">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-        <div>
-          <div style="font-size:0.82rem;font-weight:600;color:var(--muted);margin-bottom:0.8rem;text-transform:uppercase;letter-spacing:.06em;">Manual Extraction Coverage</div>
-          <div class="cov-row"><div class="cov-label">Family structure</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
-          <div class="cov-row"><div class="cov-label">Economic stress</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
-          <div class="cov-row"><div class="cov-label">Fishing gear/tools</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
-          <div class="cov-row"><div class="cov-label">Seasonal patterns</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
-          <div class="cov-row"><div class="cov-label">Healthcare access</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
-          <div class="cov-row"><div class="cov-label">Loan/credit systems</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
-          <div class="cov-row"><div class="cov-label">Fishing distances</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
-          <div class="cov-row"><div class="cov-label">Geographic locations</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:82%;background:#0e4f7a;"></div></div><div class="cov-pct">82%</div></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.7rem;">
+        <div style="width:100px;font-size:.8rem;color:var(--sub);">Mistral P3</div>
+        <div style="flex:1;background:#edf2f7;border-radius:4px;height:18px;overflow:hidden;">
+          <div style="width:30%;height:100%;background:#8a4510;border-radius:4px;"></div>
         </div>
-        <div>
-          <div style="font-size:0.82rem;font-weight:600;color:var(--muted);margin-bottom:0.8rem;text-transform:uppercase;letter-spacing:.06em;">Best LLM Run (Apr 26) Coverage</div>
-          <div class="cov-row"><div class="cov-label">Family structure</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:60%;background:#1d7a8a;"></div></div><div class="cov-pct">60%</div></div>
-          <div class="cov-row"><div class="cov-label">Economic stress</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:45%;background:#1d7a8a;"></div></div><div class="cov-pct">45%</div></div>
-          <div class="cov-row"><div class="cov-label">Fishing gear/tools</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:55%;background:#1d7a8a;"></div></div><div class="cov-pct">55%</div></div>
-          <div class="cov-row"><div class="cov-label">Seasonal patterns</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:50%;background:#1d7a8a;"></div></div><div class="cov-pct">50%</div></div>
-          <div class="cov-row"><div class="cov-label">Healthcare access</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:20%;background:#c8845a;"></div></div><div class="cov-pct">20%</div></div>
-          <div class="cov-row"><div class="cov-label">Loan/credit systems</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:65%;background:#1d7a8a;"></div></div><div class="cov-pct">65%</div></div>
-          <div class="cov-row"><div class="cov-label">Fishing distances</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:40%;background:#c8845a;"></div></div><div class="cov-pct">40%</div></div>
-          <div class="cov-row"><div class="cov-label">Geographic locations</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:90%;background:#1d7a8a;"></div></div><div class="cov-pct">90%</div></div>
+        <div style="width:40px;text-align:right;font-size:.82rem;font-weight:700;color:#8a4510;">30%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.7rem;">
+        <div style="width:100px;font-size:.8rem;color:var(--sub);">Qwen P1</div>
+        <div style="flex:1;background:#edf2f7;border-radius:4px;height:18px;overflow:hidden;">
+          <div style="width:40%;height:100%;background:#7a4db5;border-radius:4px;"></div>
         </div>
+        <div style="width:40px;text-align:right;font-size:.82rem;font-weight:700;color:#7a4db5;">40%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.7rem;">
+        <div style="width:100px;font-size:.8rem;color:var(--sub);">Qwen P2</div>
+        <div style="flex:1;background:#edf2f7;border-radius:4px;height:18px;overflow:hidden;">
+          <div style="width:83.3%;height:100%;background:#5a2d9a;border-radius:4px;"></div>
+        </div>
+        <div style="width:40px;text-align:right;font-size:.82rem;font-weight:700;color:#5a2d9a;">83%</div>
+      </div>
+      <div style="margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border);">
+        <div class="chart-wrap" style="height:200px;"><canvas id="accuracyRadar"></canvas></div>
       </div>
     </div>
   </div>
 
-  <!-- SIDE BY SIDE MANUAL -->
-  <div class="section-header">
-    <h2>Section 1 — Community Lifestyle Facts</h2>
-    <span class="pill pill-manual">Manual</span>
-  </div>
-  <div class="info-box">
-    <strong>Source:</strong> Fishing Community Lifestyle table, manually coded from field survey data. Each row contains a fact, identified relationship, and a formal graph notation used for the Neo4j knowledge base.
-  </div>
-  <div class="compare-grid">
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Manual Extraction — Lifestyle (1–9)</h3>
-        <span class="count-badge">9 facts</span>
-      </div>
-      <div class="panel-body">
-        <div class="fact-item"><div class="fact-num">1</div><div class="fact-text"><strong>73%</strong> of fishers live in joint families — resource sharing mechanism<br><span class="rel-tag">[:type] Joint family</span><span class="rel-tag">[:function] Resource sharing</span></div></div>
-        <div class="fact-item"><div class="fact-num">2</div><div class="fact-text">Families typically have <strong>5–10 members (65%)</strong> — high dependency burden<br><span class="rel-tag">[:attribute] Large family</span><span class="rel-tag">[:impact] High dependency</span></div></div>
-        <div class="fact-item"><div class="fact-num">3</div><div class="fact-text"><strong>50%</strong> households have only one earner — economic vulnerability<br><span class="rel-tag">[:has] Single earner</span><span class="rel-tag">[:causes] Financial stress</span></div></div>
-        <div class="fact-item"><div class="fact-num">4</div><div class="fact-text">Literacy rate only <strong>26%</strong> — limits access to formal financial systems<br><span class="rel-tag">[:causes] Financial exclusion</span></div></div>
-        <div class="fact-item"><div class="fact-num">5</div><div class="fact-text">Fishers depend on <strong>informal loans (dadon)</strong> — long-term debt dependency<br><span class="rel-tag">[:depends on] Dadon</span><span class="rel-tag">[:leads to] Debt cycle</span></div></div>
-        <div class="fact-item"><div class="fact-num">6</div><div class="fact-text"><strong>78%</strong> receive NGO/moneylender loans — external financial dominance<br><span class="rel-tag">[:receives] Loan</span><span class="rel-tag">[:from] NGO/Moneylender</span></div></div>
-        <div class="fact-item"><div class="fact-num">7</div><div class="fact-text">Income mainly <strong>BDT 70k–100k</strong>; 50% single-wage households<br><span class="rel-tag">[:range] Low income</span><span class="rel-tag">[:limits] Investment capacity</span></div></div>
-        <div class="fact-item"><div class="fact-num">8</div><div class="fact-text"><strong>93%</strong> in tin houses, <strong>83%</strong> own their home — low socio-economic status<br><span class="rel-tag">[:type] Tin shed</span><span class="rel-tag">[:indicates] Poverty</span></div></div>
-        <div class="fact-item"><div class="fact-num">9</div><div class="fact-text"><strong>97%</strong> have electricity but literacy only 26% — infrastructure ≠ social development<br><span class="rel-tag">[:available] Electricity</span><span class="rel-tag">[:not equal] Education growth</span></div></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Manual Extraction — Lifestyle (10–17)</h3>
-        <span class="count-badge">8 facts</span>
-      </div>
-      <div class="panel-body">
-        <div class="fact-item"><div class="fact-num">10</div><div class="fact-text"><strong>52%</strong> use tube wells — partial safe water access<br><span class="rel-tag">[:type] Tube well</span><span class="rel-tag">[:coverage] Partial</span></div></div>
-        <div class="fact-item"><div class="fact-num">11</div><div class="fact-text"><strong>70%</strong> migrate due to disasters — environmental livelihood displacement<br><span class="rel-tag">[:migrates_due_to] Natural disasters</span></div></div>
-        <div class="fact-item"><div class="fact-num">12</div><div class="fact-text">Fishing is primary occupation for ~<strong>1.36 million</strong> people<br><span class="rel-tag">[:occupation] Fishing</span><span class="rel-tag">[:dependency] High</span></div></div>
-        <div class="fact-item"><div class="fact-num">13</div><div class="fact-text">Secondary jobs: day labor, agriculture, boat/net manufacturing, rickshaw hauling<br><span class="rel-tag">[:engages in] Secondary jobs</span><span class="rel-tag">[:purpose] Survival</span></div></div>
-        <div class="fact-item"><div class="fact-num">14</div><div class="fact-text">Joint families help during <strong>ban seasons</strong> — social coping mechanism<br><span class="rel-tag">[:supports] During ban season</span></div></div>
-        <div class="fact-item"><div class="fact-num">15</div><div class="fact-text">Fishers reduce food &amp; sell assets in crisis — reactive survival strategies<br><span class="rel-tag">[:coping] Reduce food</span><span class="rel-tag">[:coping] Sell assets</span></div></div>
-        <div class="fact-item"><div class="fact-num">16</div><div class="fact-text">Healthcare via village doctors, pharmacy, kabiraj — limited formal access<br><span class="rel-tag">[:uses] Informal healthcare</span></div></div>
-        <div class="fact-item"><div class="fact-num">17</div><div class="fact-text">Children work instead of schooling — economic pressure drives child labor<br><span class="rel-tag">[:causes] Child labor</span><span class="rel-tag">[:causes] Illiteracy</span></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 2 MANUAL -->
-  <div class="section-header">
-    <h2>Section 2 — Fishing Knowledge & Tactics</h2>
-    <span class="pill pill-manual">Manual</span>
-  </div>
-  <div class="compare-grid">
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Manual Extraction — Tactics (1–9)</h3>
-        <span class="count-badge">9 facts</span>
-      </div>
-      <div class="panel-body">
-        <div class="fact-item"><div class="fact-num">1</div><div class="fact-text">Bhola fishers operate in <strong>deep river channels</strong> over long distances<br><span class="rel-tag">[:operates in] Deep river channels</span></div></div>
-        <div class="fact-item"><div class="fact-num">2</div><div class="fact-text">Fishing depth ranges <strong>30–80m</strong> for catch optimization<br><span class="rel-tag">[:range] 30–80m</span><span class="rel-tag">[:purpose] Catch optimization</span></div></div>
-        <div class="fact-item"><div class="fact-num">3</div><div class="fact-text">Travel distance: <strong>15–80 km river</strong>, <strong>150–250 km sea</strong> — commercial scale<br><span class="rel-tag">[:attribute] Long-range</span><span class="rel-tag">[:type] Commercial</span></div></div>
-        <div class="fact-item"><div class="fact-num">4</div><div class="fact-text">Mechanized boats <strong>(16–40 HP)</strong> enable deep-water fishing<br><span class="rel-tag">[:type] Mechanized</span><span class="rel-tag">[:enables] Deep fishing</span></div></div>
-        <div class="fact-item"><div class="fact-num">5</div><div class="fact-text">Non-mechanized boats used for small-scale, limited range fishing<br><span class="rel-tag">[:type] Non-mechanized</span><span class="rel-tag">[:limits] Range</span></div></div>
-        <div class="fact-item"><div class="fact-num">6</div><div class="fact-text"><strong>Drift gill nets</strong> target Hilsa, Laksha, Surma and similar species<br><span class="rel-tag">[:targets] Specific fish types</span></div></div>
-        <div class="fact-item"><div class="fact-num">7</div><div class="fact-text"><strong>Set bag nets</strong> used for Tuler dari, loitta, chingri, kajoli<br><span class="rel-tag">[:used_for] Small–medium species</span></div></div>
-        <div class="fact-item"><div class="fact-num">8</div><div class="fact-text"><strong>Current nets</strong> target Bagda, Chingri (shrimp/prawns)<br><span class="rel-tag">[:targets] Small fish like shrimp</span></div></div>
-        <div class="fact-item"><div class="fact-num">9</div><div class="fact-text">Fishers go out <strong>20 days/month</strong> during peak season<br><span class="rel-tag">[:frequency] High during peak season</span></div></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head">
-        <h3>Manual Extraction — Tactics (10–18)</h3>
-        <span class="count-badge">9 facts</span>
-      </div>
-      <div class="panel-body">
-        <div class="fact-item"><div class="fact-num">10</div><div class="fact-text">Off-season reduces fishing to <strong>8 days/month</strong><br><span class="rel-tag">[:reduces] Fishing activity</span></div></div>
-        <div class="fact-item"><div class="fact-num">11</div><div class="fact-text">Long-distance fishers stay <strong>4–12 days</strong> at sea per trip<br><span class="rel-tag">[:duration] Multi-day</span></div></div>
-        <div class="fact-item"><div class="fact-num">12</div><div class="fact-text">Fishing stops during ban periods: <strong>22-day</strong> (hilsa) &amp; <strong>65-day</strong> (marine)<br><span class="rel-tag">[:restricted_by] Seasonal bans</span></div></div>
-        <div class="fact-item"><div class="fact-num">13</div><div class="fact-text"><strong>72%</strong> use borrowed gear — affects profit distribution<br><span class="rel-tag">[:uses] Borrowed gear</span></div></div>
-        <div class="fact-item"><div class="fact-num">14</div><div class="fact-text">Only <strong>1%</strong> own both boats and nets — extremely low asset ownership<br><span class="rel-tag">[:owns] Gear (rare)</span></div></div>
-        <div class="fact-item"><div class="fact-num">15</div><div class="fact-text">Fishing in both <strong>Meghna River</strong> and sea — multi-environment strategy<br><span class="rel-tag">[:operates_in] River + Sea</span></div></div>
-        <div class="fact-item"><div class="fact-num">16</div><div class="fact-text">Gear choice depends on target fish species — tactical efficiency<br><span class="rel-tag">[:selected_based_on] Fish type</span></div></div>
-        <div class="fact-item"><div class="fact-num">17</div><div class="fact-text">Deep water requires mechanized boats — technology determines capability<br><span class="rel-tag">[:enables] Deep fishing</span></div></div>
-        <div class="fact-item"><div class="fact-num">18</div><div class="fact-text">Fishing location varies with season &amp; bans — adaptive response<br><span class="rel-tag">[:adapts_to] Seasonal changes</span></div></div>
-      </div>
-    </div>
-  </div>
-
-  <hr class="section-divider" />
-
-  <!-- LLM OUTPUTS -->
-  <div class="section-header">
-    <h2>LLM-Generated Knowledge Graph Outputs</h2>
-    <span class="pill pill-llm">Neo4j Triplets</span>
-  </div>
-  <div class="info-box">
-    <strong>Format:</strong> Each row is a Neo4j relationship triplet in the form <code style="font-family:monospace;font-size:0.85em;">(Source Node) -[:RELATIONSHIP]→ (Target Node)</code>. Three separate LLM extraction runs are shown across tabs below.
-  </div>
-
-  <div class="full-panel">
-    <div class="panel-head" style="border-bottom:none;padding-bottom:0;">
-      <div class="tabs" style="margin-bottom:0;border-bottom:none;flex:1;">
-        <button class="tab-btn active" onclick="switchTab(this,'tab-apr25')">Run 1 — Apr 25 <span style="font-size:10px;opacity:.6">(19 triplets)</span></button>
-        <button class="tab-btn" onclick="switchTab(this,'tab-apr26')">Run 2 — Apr 26 <span style="font-size:10px;opacity:.6">(25 triplets)</span></button>
-        <button class="tab-btn" onclick="switchTab(this,'tab-m1')">Run M1 <span style="font-size:10px;opacity:.6">(22 triplets)</span></button>
-      </div>
-    </div>
-    <div style="padding:0.5rem 1.3rem 1.3rem;">
-      <div id="tab-apr25" class="tab-content active">
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;">Focus: fishing tools, locations, seasonal patterns, credit systems</div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">FISHING_TOOL</span><span class="triplet-tgt">drift gill net</span></div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">FISHING_TOOL</span><span class="triplet-tgt">set bag net</span></div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">FISHING_TOOL</span><span class="triplet-tgt">current jal</span></div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">FISHING_TOOL</span><span class="triplet-tgt">non-mechanized boat</span></div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">FISHING_TOOL</span><span class="triplet-tgt">mechanized boat</span></div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">OCCURS_IN</span><span class="triplet-tgt">deep water</span></div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">OCCURS_IN</span><span class="triplet-tgt">deeper river channels</span></div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">BORROWS_FOR</span><span class="triplet-tgt">microfinance NGOs</span></div>
-        <div class="triplet-item"><span class="triplet-src">Meghna River</span><span class="triplet-rel">OCCURS_IN</span><span class="triplet-tgt">Burhanuddin</span></div>
-        <div class="triplet-item"><span class="triplet-src">Meghna River</span><span class="triplet-rel">OCCURS_IN</span><span class="triplet-tgt">Daulatkhan</span></div>
-        <div class="triplet-item"><span class="triplet-src">Meghna River</span><span class="triplet-rel">OCCURS_IN</span><span class="triplet-tgt">Tazimuddin</span></div>
-        <div class="triplet-item"><span class="triplet-src">fisherman</span><span class="triplet-rel">FISHING_TOOL</span><span class="triplet-tgt">tube-well</span></div>
-        <div class="triplet-item"><span class="triplet-src">fisherman</span><span class="triplet-rel">FISHING_TOOL</span><span class="triplet-tgt">motorized boat</span></div>
-        <div class="triplet-item"><span class="triplet-src">fisherman</span><span class="triplet-rel">FISHING_TOOL</span><span class="triplet-tgt">non-engine boat</span></div>
-        <div class="triplet-item"><span class="triplet-src">sea fishers</span><span class="triplet-rel">OCCURS_IN</span><span class="triplet-tgt">coastal zone</span></div>
-        <div class="triplet-item"><span class="triplet-src">sea fishers</span><span class="triplet-rel">DEPLOYED_IN</span><span class="triplet-tgt">river bottom</span></div>
-        <div class="triplet-item"><span class="triplet-src">Bhola fishing community</span><span class="triplet-rel">BORROWS_FOR</span><span class="triplet-tgt">microfinance funds</span></div>
-        <div class="triplet-item"><span class="triplet-src">Bhola fishing community</span><span class="triplet-rel">BORROWS_FOR</span><span class="triplet-tgt">interest-free micro-credit</span></div>
-        <div class="triplet-item"><span class="triplet-src">Bhola fishing community</span><span class="triplet-rel">DEPENDS_ON</span><span class="triplet-tgt">Dadon system</span></div>
-      </div>
-
-      <div id="tab-apr26" class="tab-content">
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;">Focus: geographic structure, community activities, livelihood systems, housing</div>
-        <div class="triplet-item"><span class="triplet-src">burhanuddin_upazila</span><span class="triplet-rel">PART_OF</span><span class="triplet-tgt">bhola</span></div>
-        <div class="triplet-item"><span class="triplet-src">daulatkhan_upazila</span><span class="triplet-rel">PART_OF</span><span class="triplet-tgt">bhola</span></div>
-        <div class="triplet-item"><span class="triplet-src">tazimuddin_upazila</span><span class="triplet-rel">PART_OF</span><span class="triplet-tgt">bhola</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel">INFLUENCED_BY</span><span class="triplet-tgt">meghna_riverine_fish_market_chain</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel">CONSISTS_OF</span><span class="triplet-tgt">families</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel">PERFORMS</span><span class="triplet-tgt">river_fishing</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel">PERFORMS</span><span class="triplet-tgt">marketing_and_trade_of_fish</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel">PERFORMS</span><span class="triplet-tgt">production_of_crafts</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishermen</span><span class="triplet-rel">RESIDES_IN</span><span class="triplet-tgt">tin_sheds</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing_village</span><span class="triplet-rel">LOCATED_IN</span><span class="triplet-tgt">bhola</span></div>
-        <div class="triplet-item"><span class="triplet-src">electricity_connection</span><span class="triplet-rel">SUPPLIED_BY</span><span class="triplet-tgt">solar_power</span></div>
-        <div class="triplet-item"><span class="triplet-src">traditional_fishing_communities</span><span class="triplet-rel">PERFORMS</span><span class="triplet-tgt">fishing_activity</span></div>
-        <div class="triplet-item"><span class="triplet-src">bangladesh</span><span class="triplet-rel">PRODUCED</span><span class="triplet-tgt">fish</span></div>
-        <div class="triplet-item"><span class="triplet-src">riverine_fishing</span><span class="triplet-rel">EMPLOYS</span><span class="triplet-tgt">fishermen</span></div>
-        <div class="triplet-item"><span class="triplet-src">study_area</span><span class="triplet-rel">INFLUENCED_BY</span><span class="triplet-tgt">sixty_fishers</span></div>
-        <div class="triplet-item"><span class="triplet-src">focus_group_discussions</span><span class="triplet-rel">PERFORMS</span><span class="triplet-tgt">eight_to_twelve_participants</span></div>
-        <div class="triplet-item"><span class="triplet-src">Microsoft Excel</span><span class="triplet-rel">USES</span><span class="triplet-tgt">data</span></div>
-        <div class="triplet-item"><span class="triplet-src">income</span><span class="triplet-rel">CHECKED_AGAINST</span><span class="triplet-tgt">expenditures</span></div>
-        <div class="triplet-item"><span class="triplet-src">Aratdars</span><span class="triplet-rel">PROVIDES</span><span class="triplet-tgt">catch values</span></div>
-        <div class="triplet-item"><span class="triplet-src">loans</span><span class="triplet-rel">COSTS</span><span class="triplet-tgt">interest rates</span></div>
-        <div class="triplet-item"><span class="triplet-src">loans</span><span class="triplet-rel">USED_FOR</span><span class="triplet-tgt">domestic purposes</span></div>
-        <div class="triplet-item"><span class="triplet-src">interest rates</span><span class="triplet-rel">DEPENDS_ON</span><span class="triplet-tgt">time of year</span></div>
-        <div class="triplet-item"><span class="triplet-src">retailer</span><span class="triplet-rel">PROVIDES</span><span class="triplet-tgt">loans</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel">SUPPORTS</span><span class="triplet-tgt">families</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel">DETERMINES</span><span class="triplet-tgt">fisher income</span></div>
-      </div>
-
-      <div id="tab-m1" class="tab-content">
-        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;">Focus: fishing depth, gear taxonomy, boat types, loan systems</div>
-        <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel">FISHING_DEPTH</span><span class="triplet-tgt">30–80m</span></div>
-        <div class="triplet-item"><span class="triplet-src">fisher</span><span class="triplet-rel">FISHING_DEPTH</span><span class="triplet-tgt">30-80 meters</span></div>
-        <div class="triplet-item"><span class="triplet-src">fisher</span><span class="triplet-rel">OPERATES_IN</span><span class="triplet-tgt">Meghna River</span></div>
-        <div class="triplet-item"><span class="triplet-src">fisher</span><span class="triplet-rel">OPERATES_IN</span><span class="triplet-tgt">sea</span></div>
-        <div class="triplet-item"><span class="triplet-src">fisher</span><span class="triplet-rel">FISHING_DISTANCE</span><span class="triplet-tgt">15 to 80 km from the coast</span></div>
-        <div class="triplet-item"><span class="triplet-src">mid-sized mechanized boats</span><span class="triplet-rel">HAS</span><span class="triplet-tgt">30–40 horsepower</span></div>
-        <div class="triplet-item"><span class="triplet-src">small, mechanized boats</span><span class="triplet-rel">HAS</span><span class="triplet-tgt">16–25 horsepower</span></div>
-        <div class="triplet-item"><span class="triplet-src">peak season</span><span class="triplet-rel">OCCURS_IN</span><span class="triplet-tgt">study region</span></div>
-        <div class="triplet-item"><span class="triplet-src">off season</span><span class="triplet-rel">OCCURS_IN</span><span class="triplet-tgt">study region</span></div>
-        <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel">OPERATES_IN</span><span class="triplet-tgt">Meghna River</span></div>
-        <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel">OPERATES_IN</span><span class="triplet-tgt">sea</span></div>
-        <div class="triplet-item"><span class="triplet-src">mother hilsa ban season</span><span class="triplet-rel">DEPENDS_ON</span><span class="triplet-tgt">22-day</span></div>
-        <div class="triplet-item"><span class="triplet-src">marine ban season</span><span class="triplet-rel">DEPENDS_ON</span><span class="triplet-tgt">65-day</span></div>
-        <div class="triplet-item"><span class="triplet-src">fishing gears and crafts</span><span class="triplet-rel">INCLUDES</span><span class="triplet-tgt">nets</span></div>
-        <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel">BELONGS_TO</span><span class="triplet-tgt">vasa</span></div>
-        <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel">BELONGS_TO</span><span class="triplet-tgt">khuta jal</span></div>
-        <div class="triplet-item"><span class="triplet-src">Set bagnets</span><span class="triplet-rel">BELONGS_TO</span><span class="triplet-tgt">behundijal</span></div>
-        <div class="triplet-item"><span class="triplet-src">Current net</span><span class="triplet-rel">BELONGS_TO</span><span class="triplet-tgt">sutar jal</span></div>
-        <div class="triplet-item"><span class="triplet-src">loans</span><span class="triplet-rel">COSTS</span><span class="triplet-tgt">interest rates</span></div>
-        <div class="triplet-item"><span class="triplet-src">loans</span><span class="triplet-rel">USED_FOR</span><span class="triplet-tgt">domestic purposes</span></div>
-        <div class="triplet-item"><span class="triplet-src">retailer</span><span class="triplet-rel">PROVIDES</span><span class="triplet-tgt">loans</span></div>
-        <div class="triplet-item"><span class="triplet-src">interest rates</span><span class="triplet-rel">DEPENDS_ON</span><span class="triplet-tgt">time of year</span></div>
-      </div>
-    </div>
-  </div>
-
-  <hr class="section-divider" />
-
-  <!-- COMPARISON TABLE -->
-  <div class="section-header">
-    <h2>Key Relationship Alignment Table</h2>
-    <span class="pill pill-compare">Comparative Analysis</span>
-  </div>
-  <div class="full-panel">
-    <div class="panel-head">
-      <h3>Critical fact-relationship matching — Manual vs LLM outputs</h3>
-      <span class="count-badge">15 key facts</span>
-    </div>
-    <div style="overflow-x:auto;">
-      <table class="comp-table">
+  <!-- Precision / Recall / F1 table -->
+  <div class="panel">
+    <div class="panel-head"><h3>Precision, Recall &amp; F1 Score</h3></div>
+    <div class="panel-body" style="padding:1rem 1.3rem;">
+      <table style="width:100%;border-collapse:collapse;font-size:.8rem;">
         <thead>
           <tr>
-            <th style="width:30%">Manual Fact</th>
-            <th style="width:22%">Manual Relationship</th>
-            <th style="width:16%">Apr 25</th>
-            <th style="width:16%">Apr 26</th>
-            <th style="width:16%">M1</th>
+            <th style="text-align:left;padding:.5rem .6rem;background:var(--light);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);">Model</th>
+            <th style="text-align:center;padding:.5rem .6rem;background:var(--light);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);">Accuracy</th>
+            <th style="text-align:center;padding:.5rem .6rem;background:var(--light);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);">Precision</th>
+            <th style="text-align:center;padding:.5rem .6rem;background:var(--light);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);">Recall</th>
+            <th style="text-align:center;padding:.5rem .6rem;background:var(--light);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);">F1</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="match">
-            <td>Drift gill nets → Hilsa, Surma etc.</td>
-            <td><code style="font-size:11px;">[:targets] Fish types</code></td>
-            <td><span class="check">✓</span> FISHING_TOOL</td>
-            <td><span class="cross">–</span></td>
-            <td><span class="partial">~</span> BELONGS_TO</td>
+          <tr>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;"><span class="model-badge mistral" style="font-size:10px;">Mistral P1</span></td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;font-weight:600;color:#c8845a;">33%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">26.3%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">14.3%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">18.5%</td>
+          </tr>
+          <tr style="background:#fef9f5;">
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;"><span class="model-badge mistral" style="font-size:10px;">Mistral P2</span></td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;font-weight:600;color:#b06020;">20%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">12.0%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">8.6%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">10.0%</td>
           </tr>
           <tr>
-            <td>Set bag nets → loitta, chingri</td>
-            <td><code style="font-size:11px;">[:used_for] Small species</code></td>
-            <td><span class="check">✓</span> FISHING_TOOL</td>
-            <td><span class="cross">–</span></td>
-            <td><span class="partial">~</span> BELONGS_TO</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;"><span class="model-badge mistral" style="font-size:10px;">Mistral P3</span></td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;font-weight:600;color:#8a4510;">30%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">20.5%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">12.9%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">15.8%</td>
           </tr>
-          <tr class="match">
-            <td>Fishing depth 30–80m</td>
-            <td><code style="font-size:11px;">[:range] 30–80m</code></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> FISHING_DEPTH</td>
+          <tr style="background:#f8f5ff;">
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;"><span class="model-badge qwen" style="font-size:10px;">Qwen P1</span></td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;font-weight:600;color:#7a4db5;">40%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">22.2%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">17.1%</td>
+            <td style="padding:.5rem .6rem;border-bottom:1px solid #f0f4f8;text-align:center;">19.4%</td>
           </tr>
-          <tr>
-            <td>Bhola fishing community depends on Dadon</td>
-            <td><code style="font-size:11px;">[:depends on] Dadon</code></td>
-            <td><span class="check">✓</span> DEPENDS_ON</td>
-            <td><span class="cross">–</span></td>
-            <td><span class="cross">–</span></td>
-          </tr>
-          <tr class="match">
-            <td>Fisher operates in Meghna River + sea</td>
-            <td><code style="font-size:11px;">[:operates_in] River+Sea</code></td>
-            <td><span class="partial">~</span> OCCURS_IN</td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> OPERATES_IN</td>
-          </tr>
-          <tr>
-            <td>Mechanized boats 16–40 HP</td>
-            <td><code style="font-size:11px;">[:enables] Deep fishing</code></td>
-            <td><span class="partial">~</span> FISHING_TOOL</td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> HAS (HP attrs)</td>
-          </tr>
-          <tr class="match">
-            <td>22-day hilsa ban / 65-day marine ban</td>
-            <td><code style="font-size:11px;">[:restricted_by] Bans</code></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> DEPENDS_ON</td>
-          </tr>
-          <tr>
-            <td>78% receive NGO/moneylender loans</td>
-            <td><code style="font-size:11px;">[:receives] Loan from NGO</code></td>
-            <td><span class="check">✓</span> BORROWS_FOR</td>
-            <td><span class="partial">~</span> PROVIDES</td>
-            <td><span class="partial">~</span> PROVIDES</td>
-          </tr>
-          <tr class="match">
-            <td>Fishermen reside in tin houses (93%)</td>
-            <td><code style="font-size:11px;">[:type] Tin shed → Poverty</code></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> RESIDES_IN</td>
-            <td><span class="cross">–</span></td>
-          </tr>
-          <tr>
-            <td>Bhola upazilas: Burhanuddin, Daulatkhan, Tazimuddin</td>
-            <td><code style="font-size:11px;">Geographic nesting</code></td>
-            <td><span class="check">✓</span> OCCURS_IN</td>
-            <td><span class="check">✓</span> PART_OF</td>
-            <td><span class="cross">–</span></td>
-          </tr>
-          <tr class="match">
-            <td>Fishing communities consist of families</td>
-            <td><code style="font-size:11px;">[:type] Joint family</code></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> CONSISTS_OF</td>
-            <td><span class="cross">–</span></td>
-          </tr>
-          <tr>
-            <td>Interest rates depend on season/time of year</td>
-            <td><code style="font-size:11px;">Loan cost variability</code></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> DEPENDS_ON</td>
-            <td><span class="check">✓</span> DEPENDS_ON</td>
-          </tr>
-          <tr class="match">
-            <td>Fishers travel 15–80 km river distance</td>
-            <td><code style="font-size:11px;">[:attribute] Long-range</code></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> FISHING_DISTANCE</td>
-          </tr>
-          <tr>
-            <td>Electricity (97%) but low literacy (26%)</td>
-            <td><code style="font-size:11px;">Infrastructure ≠ Social dev.</code></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="partial">~</span> Implied</td>
-            <td><span class="cross">–</span></td>
-          </tr>
-          <tr class="match">
-            <td>Income checked against expenditures</td>
-            <td><code style="font-size:11px;">Economic data method</code></td>
-            <td><span class="cross">–</span></td>
-            <td><span class="check">✓</span> CHECKED_AGAINST</td>
-            <td><span class="cross">–</span></td>
+          <tr style="background:#f3eeff;">
+            <td style="padding:.5rem .6rem;"><span class="model-badge qwen" style="font-size:10px;">Qwen P2</span></td>
+            <td style="padding:.5rem .6rem;text-align:center;font-weight:700;color:#5a2d9a;">83%</td>
+            <td style="padding:.5rem .6rem;text-align:center;">6.9%</td>
+            <td style="padding:.5rem .6rem;text-align:center;font-weight:600;color:#5a2d9a;">35.7%</td>
+            <td style="padding:.5rem .6rem;text-align:center;">11.5%</td>
           </tr>
         </tbody>
       </table>
-    </div>
-    <div style="padding:0.8rem 1.3rem;border-top:1px solid var(--border);display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.78rem;color:var(--muted);">
-      <span><span class="check">✓</span> Direct match</span>
-      <span><span class="partial">~</span> Partial / approximate match</span>
-      <span><span class="cross">–</span> Not captured</span>
+      <div style="margin-top:1rem;padding:.7rem .9rem;background:var(--light);border-radius:8px;font-size:.78rem;color:var(--muted);line-height:1.6;">
+        <strong style="color:var(--sub);">Note on Qwen P2 precision:</strong> Low precision (6.9%) reflects the large output volume (182 triplets) — many valid triplets extend beyond the 35-fact manual baseline rather than being wrong. High recall (35.7%) confirms it captures the most manual facts of any model.
+      </div>
     </div>
   </div>
+</div>
 
-  <!-- FINDINGS -->
-  <div class="section-header">
-    <h2>Key Observations</h2>
-    <span class="pill pill-compare">Research Findings</span>
+<div class="full-panel">
+  <div class="panel-head">
+    <h3>Thematic Coverage by Method</h3>
+    <span class="pill pill-compare">Coverage Analysis</span>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-bottom:2rem;">
-    <div class="panel">
-      <div class="panel-head"><h3>LLM Run Apr 25 — Strengths</h3></div>
-      <div class="panel-body" style="font-size:0.84rem;line-height:1.7;color:var(--sub);">
-        <p>Strong capture of fishing <strong>tool types</strong> (drift gill nets, set bag nets, current jal) and geographic sub-locations (Burhanuddin, Daulatkhan, Tazimuddin). Correctly identified the Dadon dependency relationship and NGO loan system. However, it misclassified tube-well as a fishing tool and missed key livelihood metrics (ban seasons, depth ranges).</p>
+  <div class="panel-body" style="padding:1.3rem 1.5rem;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+      <div>
+        <div style="font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:.8rem;text-transform:uppercase;letter-spacing:.06em;">Manual Extraction</div>
+        <div class="cov-row"><div class="cov-label">Family structure</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
+        <div class="cov-row"><div class="cov-label">Economic stress</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
+        <div class="cov-row"><div class="cov-label">Fishing gear/tools</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
+        <div class="cov-row"><div class="cov-label">Seasonal patterns</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
+        <div class="cov-row"><div class="cov-label">Loan/credit systems</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
+        <div class="cov-row"><div class="cov-label">Climate/disaster risk</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
+        <div class="cov-row"><div class="cov-label">Healthcare access</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:100%;background:#0e4f7a;"></div></div><div class="cov-pct">100%</div></div>
       </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>LLM Run Apr 26 — Strengths</h3></div>
-      <div class="panel-body" style="font-size:0.84rem;line-height:1.7;color:var(--sub);">
-        <p>Highest number of unique relationship types (14). Excelled at <strong>geographic and structural</strong> relationships (PART_OF, LOCATED_IN) and community activity patterns (PERFORMS). Also captured methodological triplets (focus groups, Excel data). Missed fishing-specific depth, distance, and ban period details that are critical to the research paper's scope.</p>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>LLM Run M1 — Strengths</h3></div>
-      <div class="panel-body" style="font-size:0.84rem;line-height:1.7;color:var(--sub);">
-        <p>Best performer for <strong>fishing-specific technical data</strong>: depth ranges (30–80m), distance (15–80km), HP attributes for boat types, and ban season durations (22-day, 65-day). Introduced local gear taxonomy (vasa, khuta jal, behundijal, sutar jal) not captured by manual extraction. Weakest on socio-economic lifestyle facts.</p>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h3>Gaps vs Manual Baseline</h3></div>
-      <div class="panel-body" style="font-size:0.84rem;line-height:1.7;color:var(--sub);">
-        <p>No LLM run fully captured: child labor/illiteracy causality, healthcare informality patterns, the 70% disaster-migration link, or asset-selling coping strategies. These require <strong>causal and coping-pattern relationships</strong> that current LLM extractions tend to flatten or miss. Manual extraction remains essential for nuanced socio-economic causal chains.</p>
+      <div>
+        <div style="font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:.8rem;text-transform:uppercase;letter-spacing:.06em;">Mistral P4 vs Qwen P1</div>
+        <div class="cov-row"><div class="cov-label">Family structure</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:70%;background:#1d7a8a;"></div></div><div class="cov-pct" style="color:var(--teal);">M 70%</div></div>
+        <div class="cov-row"><div class="cov-label">Economic stress</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:65%;background:#1d7a8a;"></div></div><div class="cov-pct" style="color:var(--teal);">M 65%</div></div>
+        <div class="cov-row"><div class="cov-label">Fishing gear/tools</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:90%;background:#1d7a8a;"></div></div><div class="cov-pct" style="color:var(--teal);">M 90%</div></div>
+        <div class="cov-row"><div class="cov-label">Seasonal patterns</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:80%;background:#1d7a8a;"></div></div><div class="cov-pct" style="color:var(--teal);">M 80%</div></div>
+        <div class="cov-row"><div class="cov-label">Loan/credit systems</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:85%;background:#1d7a8a;"></div></div><div class="cov-pct" style="color:var(--teal);">M 85%</div></div>
+        <div class="cov-row"><div class="cov-label">Climate/disaster risk</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:75%;background:#1d7a8a;"></div></div><div class="cov-pct" style="color:var(--teal);">M 75%</div></div>
+        <div class="cov-row"><div class="cov-label">Qwen socio-econ</div><div class="cov-bar-wrap"><div class="cov-bar" style="width:55%;background:#5a2d9a;"></div></div><div class="cov-pct" style="color:var(--qp);">Q 55%</div></div>
       </div>
     </div>
   </div>
+</div>
+
+<div class="section-header">
+  <h2>Section 1 &mdash; Community Lifestyle Facts</h2>
+  <span class="pill pill-manual">Manual</span>
+</div>
+<div class="info-box"><strong>Source:</strong> Fishing Community Lifestyle table, manually coded from field survey data. Each row contains a fact, identified relationship, and formal graph notation.</div>
+<div class="compare-grid">
+  <div class="panel">
+    <div class="panel-head"><h3>Lifestyle Facts 1&ndash;9</h3><span class="count-badge">9 facts</span></div>
+    <div class="panel-body">
+      <div class="fact-item"><div class="fact-num">1</div><div class="fact-text"><strong>73%</strong> of fishers live in joint families<br><span class="rel-tag">[:type] Joint family</span><span class="rel-tag">[:function] Resource sharing</span></div></div>
+      <div class="fact-item"><div class="fact-num">2</div><div class="fact-text">Families typically have <strong>5&ndash;10 members (65%)</strong><br><span class="rel-tag">[:impact] High dependency</span></div></div>
+      <div class="fact-item"><div class="fact-num">3</div><div class="fact-text"><strong>50%</strong> households have only one earner<br><span class="rel-tag">[:causes] Financial stress</span></div></div>
+      <div class="fact-item"><div class="fact-num">4</div><div class="fact-text">Literacy rate only <strong>26%</strong><br><span class="rel-tag">[:causes] Financial exclusion</span></div></div>
+      <div class="fact-item"><div class="fact-num">5</div><div class="fact-text">Fishers depend on <strong>informal loans (dadon)</strong><br><span class="rel-tag">[:depends on] Dadon</span><span class="rel-tag">[:leads to] Debt cycle</span></div></div>
+      <div class="fact-item"><div class="fact-num">6</div><div class="fact-text"><strong>78%</strong> receive NGO/moneylender loans<br><span class="rel-tag">[:receives] Loan from NGO/Moneylender</span></div></div>
+      <div class="fact-item"><div class="fact-num">7</div><div class="fact-text">Income mainly <strong>BDT 70k&ndash;100k</strong>; 50% single-wage<br><span class="rel-tag">[:range] Low income</span><span class="rel-tag">[:limits] Investment</span></div></div>
+      <div class="fact-item"><div class="fact-num">8</div><div class="fact-text"><strong>93%</strong> in tin houses, <strong>83%</strong> own their home<br><span class="rel-tag">[:type] Tin shed</span><span class="rel-tag">[:indicates] Poverty</span></div></div>
+      <div class="fact-item"><div class="fact-num">9</div><div class="fact-text"><strong>97%</strong> electricity but literacy only 26%<br><span class="rel-tag">[:available] Electricity</span><span class="rel-tag">[:not equal] Education</span></div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Lifestyle Facts 10&ndash;17</h3><span class="count-badge">8 facts</span></div>
+    <div class="panel-body">
+      <div class="fact-item"><div class="fact-num">10</div><div class="fact-text"><strong>52%</strong> use tube wells for water<br><span class="rel-tag">[:type] Tube well</span><span class="rel-tag">[:coverage] Partial</span></div></div>
+      <div class="fact-item"><div class="fact-num">11</div><div class="fact-text"><strong>70%</strong> migrate due to disasters<br><span class="rel-tag">[:migrates_due_to] Natural disasters</span></div></div>
+      <div class="fact-item"><div class="fact-num">12</div><div class="fact-text">Fishing primary occupation for ~<strong>1.36 million</strong> people<br><span class="rel-tag">[:occupation] Fishing</span><span class="rel-tag">[:dependency] High</span></div></div>
+      <div class="fact-item"><div class="fact-num">13</div><div class="fact-text">Secondary jobs: day labor, agriculture, boat/net manufacturing<br><span class="rel-tag">[:purpose] Survival</span></div></div>
+      <div class="fact-item"><div class="fact-num">14</div><div class="fact-text">Joint families help during <strong>ban seasons</strong><br><span class="rel-tag">[:supports] During ban season</span></div></div>
+      <div class="fact-item"><div class="fact-num">15</div><div class="fact-text">Fishers reduce food &amp; sell assets in crisis<br><span class="rel-tag">[:coping] Reduce food &amp; sell assets</span></div></div>
+      <div class="fact-item"><div class="fact-num">16</div><div class="fact-text">Healthcare via village doctors, kabiraj &mdash; limited formal access<br><span class="rel-tag">[:uses] Informal healthcare</span></div></div>
+      <div class="fact-item"><div class="fact-num">17</div><div class="fact-text">Children work instead of schooling<br><span class="rel-tag">[:causes] Child labor</span><span class="rel-tag">[:causes] Illiteracy</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header">
+  <h2>Section 2 &mdash; Fishing Knowledge &amp; Tactics</h2>
+  <span class="pill pill-manual">Manual</span>
+</div>
+<div class="compare-grid">
+  <div class="panel">
+    <div class="panel-head"><h3>Tactics 1&ndash;9</h3><span class="count-badge">9 facts</span></div>
+    <div class="panel-body">
+      <div class="fact-item"><div class="fact-num">1</div><div class="fact-text">Bhola fishers operate in <strong>deep river channels</strong><br><span class="rel-tag">[:operates in] Deep river channels</span></div></div>
+      <div class="fact-item"><div class="fact-num">2</div><div class="fact-text">Fishing depth <strong>30&ndash;80m</strong><br><span class="rel-tag">[:range] 30&ndash;80m</span></div></div>
+      <div class="fact-item"><div class="fact-num">3</div><div class="fact-text">Travel: <strong>15&ndash;80 km river</strong>, <strong>150&ndash;250 km sea</strong><br><span class="rel-tag">[:attribute] Long-range commercial</span></div></div>
+      <div class="fact-item"><div class="fact-num">4</div><div class="fact-text">Mechanized boats <strong>(16&ndash;40 HP)</strong><br><span class="rel-tag">[:enables] Deep fishing</span></div></div>
+      <div class="fact-item"><div class="fact-num">5</div><div class="fact-text">Non-mechanized boats for small-scale fishing<br><span class="rel-tag">[:limits] Range</span></div></div>
+      <div class="fact-item"><div class="fact-num">6</div><div class="fact-text"><strong>Drift gill nets</strong> (vasa/khuta jal) &rarr; Hilsa, Laksha, Surma<br><span class="rel-tag">[:targets] Specific fish types</span></div></div>
+      <div class="fact-item"><div class="fact-num">7</div><div class="fact-text"><strong>Set bag nets</strong> (behundijal) &rarr; Tuler dari, loitta, chingri, kajoli<br><span class="rel-tag">[:used_for] Small&ndash;medium species</span></div></div>
+      <div class="fact-item"><div class="fact-num">8</div><div class="fact-text"><strong>Current nets</strong> (sutar jal) &rarr; Bagda, Chingri<br><span class="rel-tag">[:targets] Shrimp/prawns</span></div></div>
+      <div class="fact-item"><div class="fact-num">9</div><div class="fact-text"><strong>20 days/month</strong> fishing in peak season<br><span class="rel-tag">[:frequency] High peak</span></div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Tactics 10&ndash;18</h3><span class="count-badge">9 facts</span></div>
+    <div class="panel-body">
+      <div class="fact-item"><div class="fact-num">10</div><div class="fact-text">Off-season: <strong>8 days/month</strong><br><span class="rel-tag">[:reduces] Fishing activity</span></div></div>
+      <div class="fact-item"><div class="fact-num">11</div><div class="fact-text">Long-distance trips: <strong>4&ndash;12 days</strong> at sea<br><span class="rel-tag">[:duration] Multi-day</span></div></div>
+      <div class="fact-item"><div class="fact-num">12</div><div class="fact-text">Ban periods: <strong>22-day</strong> hilsa &amp; <strong>65-day</strong> marine<br><span class="rel-tag">[:restricted_by] Seasonal bans</span></div></div>
+      <div class="fact-item"><div class="fact-num">13</div><div class="fact-text"><strong>72%</strong> use borrowed gear<br><span class="rel-tag">[:uses] Borrowed gear</span></div></div>
+      <div class="fact-item"><div class="fact-num">14</div><div class="fact-text">Only <strong>1%</strong> own boats and nets<br><span class="rel-tag">[:owns] Gear (rare)</span></div></div>
+      <div class="fact-item"><div class="fact-num">15</div><div class="fact-text">Fish in both <strong>Meghna River</strong> and sea<br><span class="rel-tag">[:operates_in] River + Sea</span></div></div>
+      <div class="fact-item"><div class="fact-num">16</div><div class="fact-text">Gear choice depends on target species<br><span class="rel-tag">[:selected_based_on] Fish type</span></div></div>
+      <div class="fact-item"><div class="fact-num">17</div><div class="fact-text">Deep water requires mechanized boats<br><span class="rel-tag">[:enables] Deep fishing</span></div></div>
+      <div class="fact-item"><div class="fact-num">18</div><div class="fact-text">Fishing location varies with season &amp; bans<br><span class="rel-tag">[:adapts_to] Seasonal changes</span></div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<div class="section-header">
+  <h2>LLM-Generated Knowledge Graph Outputs</h2>
+  <span class="pill pill-llm">Neo4j Triplets</span>
+</div>
+<div class="info-box"><strong>Two models tested:</strong> Mistral 24b (4 prompts) and Qwen 3.6 (1 prompt). Select a model to view its outputs. Format: <code style="font-family:monospace;font-size:.85em;">(Source) -[:RELATIONSHIP]-&gt; (Target)</code></div>
+
+<div class="model-toggle-wrap">
+  <button class="model-toggle-btn active-mistral" onclick="switchModel('mistral',this)"><span class="mdot m"></span>&nbsp; Mistral 24b &mdash; 4 Prompts</button>
+  <button class="model-toggle-btn" onclick="switchModel('qwen',this)"><span class="mdot q"></span>&nbsp; Qwen 3.6 &mdash; 2 Prompts</button>
+</div>
+
+<div id="model-mistral" class="model-section active">
+  <div class="full-panel">
+    <div class="panel-head" style="border-bottom:none;padding-bottom:0;">
+      <div class="tabs" style="margin-bottom:0;border-bottom:none;flex:1;">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-m1','m')">Prompt 1 Output <span style="font-size:10px;opacity:.6">(19)</span></button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-m2','m')">Prompt 2 Output <span style="font-size:10px;opacity:.6">(25)</span></button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-m3','m')">Prompt 3 Output <span style="font-size:10px;opacity:.6">(22)</span></button>
+      </div>
+    </div>
+    <div style="padding:.5rem 1.3rem 1.3rem;">
+      <div id="tab-m1" class="tab-content active">
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem;">Focus: fishing tools, locations, Dadon credit, seasonal patterns. 5 unique relationship types.</div>
+        <div style="columns:2;column-gap:1rem;">
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">FISHING_TOOL</span><span class="triplet-tgt">drift gill net</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">FISHING_TOOL</span><span class="triplet-tgt">set bag net</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">FISHING_TOOL</span><span class="triplet-tgt">current jal</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">FISHING_TOOL</span><span class="triplet-tgt">non-mechanized boat</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">FISHING_TOOL</span><span class="triplet-tgt">mechanized boat</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">OCCURS_IN</span><span class="triplet-tgt">deep water</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">OCCURS_IN</span><span class="triplet-tgt">deeper river channels</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">BORROWS_FOR</span><span class="triplet-tgt">microfinance NGOs</span></div>
+          <div class="triplet-item"><span class="triplet-src">Meghna River</span><span class="triplet-rel-m">OCCURS_IN</span><span class="triplet-tgt">Burhanuddin</span></div>
+          <div class="triplet-item"><span class="triplet-src">Meghna River</span><span class="triplet-rel-m">OCCURS_IN</span><span class="triplet-tgt">Daulatkhan</span></div>
+          <div class="triplet-item"><span class="triplet-src">Meghna River</span><span class="triplet-rel-m">OCCURS_IN</span><span class="triplet-tgt">Tazimuddin</span></div>
+          <div class="triplet-item"><span class="triplet-src">fisherman</span><span class="triplet-rel-m">FISHING_TOOL</span><span class="triplet-tgt">motorized boat</span></div>
+          <div class="triplet-item"><span class="triplet-src">fisherman</span><span class="triplet-rel-m">FISHING_TOOL</span><span class="triplet-tgt">non-engine boat</span></div>
+          <div class="triplet-item"><span class="triplet-src">sea fishers</span><span class="triplet-rel-m">OCCURS_IN</span><span class="triplet-tgt">coastal zone</span></div>
+          <div class="triplet-item"><span class="triplet-src">Bhola fishing community</span><span class="triplet-rel-m">BORROWS_FOR</span><span class="triplet-tgt">microfinance funds</span></div>
+          <div class="triplet-item"><span class="triplet-src">Bhola fishing community</span><span class="triplet-rel-m">BORROWS_FOR</span><span class="triplet-tgt">interest-free micro-credit</span></div>
+          <div class="triplet-item"><span class="triplet-src">Bhola fishing community</span><span class="triplet-rel-m">DEPENDS_ON</span><span class="triplet-tgt">Dadon system</span></div>
+          <div class="triplet-item"><span class="triplet-src">sea fishers</span><span class="triplet-rel-m">DEPLOYED_IN</span><span class="triplet-tgt">river bottom</span></div>
+          <div class="triplet-item"><span class="triplet-src">fisherman</span><span class="triplet-rel-m">FISHING_TOOL</span><span class="triplet-tgt">tube-well [misclassified]</span></div>
+        </div>
+      </div>
+      <div id="tab-m2" class="tab-content">
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem;">Focus: geographic structure, community activities, housing, loan systems. 14 unique relationship types.</div>
+        <div style="columns:2;column-gap:1rem;">
+          <div class="triplet-item"><span class="triplet-src">burhanuddin_upazila</span><span class="triplet-rel-m">PART_OF</span><span class="triplet-tgt">bhola</span></div>
+          <div class="triplet-item"><span class="triplet-src">daulatkhan_upazila</span><span class="triplet-rel-m">PART_OF</span><span class="triplet-tgt">bhola</span></div>
+          <div class="triplet-item"><span class="triplet-src">tazimuddin_upazila</span><span class="triplet-rel-m">PART_OF</span><span class="triplet-tgt">bhola</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel-m">INFLUENCED_BY</span><span class="triplet-tgt">meghna_riverine_fish_market_chain</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel-m">CONSISTS_OF</span><span class="triplet-tgt">families</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel-m">PERFORMS</span><span class="triplet-tgt">river_fishing</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel-m">PERFORMS</span><span class="triplet-tgt">marketing_and_trade_of_fish</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel-m">PERFORMS</span><span class="triplet-tgt">production_of_crafts</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishermen</span><span class="triplet-rel-m">RESIDES_IN</span><span class="triplet-tgt">tin_sheds</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_village</span><span class="triplet-rel-m">LOCATED_IN</span><span class="triplet-tgt">bhola</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine_fishing</span><span class="triplet-rel-m">EMPLOYS</span><span class="triplet-tgt">fishermen</span></div>
+          <div class="triplet-item"><span class="triplet-src">income</span><span class="triplet-rel-m">CHECKED_AGAINST</span><span class="triplet-tgt">expenditures</span></div>
+          <div class="triplet-item"><span class="triplet-src">loans</span><span class="triplet-rel-m">COSTS</span><span class="triplet-tgt">interest rates</span></div>
+          <div class="triplet-item"><span class="triplet-src">loans</span><span class="triplet-rel-m">USED_FOR</span><span class="triplet-tgt">domestic purposes</span></div>
+          <div class="triplet-item"><span class="triplet-src">interest rates</span><span class="triplet-rel-m">DEPENDS_ON</span><span class="triplet-tgt">time of year</span></div>
+          <div class="triplet-item"><span class="triplet-src">retailer</span><span class="triplet-rel-m">PROVIDES</span><span class="triplet-tgt">loans</span></div>
+          <div class="triplet-item"><span class="triplet-src">Aratdars</span><span class="triplet-rel-m">PROVIDES</span><span class="triplet-tgt">catch values</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel-m">SUPPORTS</span><span class="triplet-tgt">families</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel-m">DETERMINES</span><span class="triplet-tgt">fisher income</span></div>
+          <div class="triplet-item"><span class="triplet-src">electricity_connection</span><span class="triplet-rel-m">SUPPLIED_BY</span><span class="triplet-tgt">solar_power</span></div>
+          <div class="triplet-item"><span class="triplet-src">bangladesh</span><span class="triplet-rel-m">PRODUCED</span><span class="triplet-tgt">fish</span></div>
+          <div class="triplet-item"><span class="triplet-src">Microsoft Excel</span><span class="triplet-rel-m">USES</span><span class="triplet-tgt">data</span></div>
+          <div class="triplet-item"><span class="triplet-src">study_area</span><span class="triplet-rel-m">INFLUENCED_BY</span><span class="triplet-tgt">sixty_fishers</span></div>
+          <div class="triplet-item"><span class="triplet-src">focus_group_discussions</span><span class="triplet-rel-m">PERFORMS</span><span class="triplet-tgt">eight_to_twelve_participants</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing_communities</span><span class="triplet-rel-m">SUPPORTS</span><span class="triplet-tgt">families</span></div>
+        </div>
+      </div>
+      <div id="tab-m3" class="tab-content">
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem;">Focus: fishing depth, gear taxonomy with local names, boat HP attributes, ban seasons. 11 unique relationship types.</div>
+        <div style="columns:2;column-gap:1rem;">
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-m">FISHING_DEPTH</span><span class="triplet-tgt">30&ndash;80m</span></div>
+          <div class="triplet-item"><span class="triplet-src">fisher</span><span class="triplet-rel-m">FISHING_DEPTH</span><span class="triplet-tgt">30-80 meters</span></div>
+          <div class="triplet-item"><span class="triplet-src">fisher</span><span class="triplet-rel-m">OPERATES_IN</span><span class="triplet-tgt">Meghna River</span></div>
+          <div class="triplet-item"><span class="triplet-src">fisher</span><span class="triplet-rel-m">OPERATES_IN</span><span class="triplet-tgt">sea</span></div>
+          <div class="triplet-item"><span class="triplet-src">fisher</span><span class="triplet-rel-m">FISHING_DISTANCE</span><span class="triplet-tgt">15 to 80 km from the coast</span></div>
+          <div class="triplet-item"><span class="triplet-src">mid-sized mechanized boats</span><span class="triplet-rel-m">HAS</span><span class="triplet-tgt">30&ndash;40 horsepower</span></div>
+          <div class="triplet-item"><span class="triplet-src">small, mechanized boats</span><span class="triplet-rel-m">HAS</span><span class="triplet-tgt">16&ndash;25 horsepower</span></div>
+          <div class="triplet-item"><span class="triplet-src">mother hilsa ban season</span><span class="triplet-rel-m">DEPENDS_ON</span><span class="triplet-tgt">22-day</span></div>
+          <div class="triplet-item"><span class="triplet-src">marine ban season</span><span class="triplet-rel-m">DEPENDS_ON</span><span class="triplet-tgt">65-day</span></div>
+          <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel-m">BELONGS_TO</span><span class="triplet-tgt">vasa</span></div>
+          <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel-m">BELONGS_TO</span><span class="triplet-tgt">khuta jal</span></div>
+          <div class="triplet-item"><span class="triplet-src">Set bagnets</span><span class="triplet-rel-m">BELONGS_TO</span><span class="triplet-tgt">behundijal</span></div>
+          <div class="triplet-item"><span class="triplet-src">Current net</span><span class="triplet-rel-m">BELONGS_TO</span><span class="triplet-tgt">sutar jal</span></div>
+          <div class="triplet-item"><span class="triplet-src">loans</span><span class="triplet-rel-m">COSTS</span><span class="triplet-tgt">interest rates</span></div>
+          <div class="triplet-item"><span class="triplet-src">loans</span><span class="triplet-rel-m">USED_FOR</span><span class="triplet-tgt">domestic purposes</span></div>
+          <div class="triplet-item"><span class="triplet-src">retailer</span><span class="triplet-rel-m">PROVIDES</span><span class="triplet-tgt">loans</span></div>
+          <div class="triplet-item"><span class="triplet-src">interest rates</span><span class="triplet-rel-m">DEPENDS_ON</span><span class="triplet-tgt">time of year</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing gears and crafts</span><span class="triplet-rel-m">INCLUDES</span><span class="triplet-tgt">nets</span></div>
+          <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel-m">OPERATES_IN</span><span class="triplet-tgt">Meghna River</span></div>
+          <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel-m">OPERATES_IN</span><span class="triplet-tgt">sea</span></div>
+          <div class="triplet-item"><span class="triplet-src">peak season</span><span class="triplet-rel-m">OCCURS_IN</span><span class="triplet-tgt">study region</span></div>
+          <div class="triplet-item"><span class="triplet-src">off season</span><span class="triplet-rel-m">OCCURS_IN</span><span class="triplet-tgt">study region</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div id="model-qwen" class="model-section">
+  <div class="info-box qwen-info"><strong>Qwen 3.6 Model:</strong> 2 prompt outputs available. Prompt 1 (27 triplets, 8 rel types) uses semantic impact-oriented labels. Prompt 2 (182 triplets, 21 rel types) is the most comprehensive output across all models tested.</div>
+  <div class="full-panel">
+    <div class="panel-head">
+      <h3>Qwen 3.6 &mdash; Prompt 1 Output</h3>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="model-badge qwen">Qwen 3.6</span>
+        <span class="count-badge">27 triplets &middot; 8 rel types</span>
+      </div>
+    </div>
+    <div style="padding:.8rem 1.3rem 1.3rem;">
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:1rem;">Focus: fisher types and their fishing grounds, net local names with species caught, boat propulsion, and socio-economic stressors affecting the community. Uses impact/semantic relationship vocabulary.</div>
+      <div style="columns:2;column-gap:1rem;">
+        <div class="triplet-item"><span class="triplet-src">daily fisher</span><span class="triplet-rel-q">FISH_IN</span><span class="triplet-tgt">Meghna River</span></div>
+        <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel-q">FISH_IN</span><span class="triplet-tgt">Meghna River</span></div>
+        <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel-q">FISH_IN</span><span class="triplet-tgt">sea</span></div>
+        <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel-q">ALSO_KNOWN_AS</span><span class="triplet-tgt">vasa</span></div>
+        <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel-q">ALSO_KNOWN_AS</span><span class="triplet-tgt">khuta jal</span></div>
+        <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">Hilsha</span></div>
+        <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">lakha</span></div>
+        <div class="triplet-item"><span class="triplet-src">Drift gill nets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">surma</span></div>
+        <div class="triplet-item"><span class="triplet-src">Set bagnets</span><span class="triplet-rel-q">ALSO_KNOWN_AS</span><span class="triplet-tgt">behundijal</span></div>
+        <div class="triplet-item"><span class="triplet-src">Set bagnets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">tuler dari</span></div>
+        <div class="triplet-item"><span class="triplet-src">Set bagnets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">loitta</span></div>
+        <div class="triplet-item"><span class="triplet-src">Set bagnets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">chingri</span></div>
+        <div class="triplet-item"><span class="triplet-src">Set bagnets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">kajoli</span></div>
+        <div class="triplet-item"><span class="triplet-src">Current net</span><span class="triplet-rel-q">ALSO_KNOWN_AS</span><span class="triplet-tgt">sutar jal</span></div>
+        <div class="triplet-item"><span class="triplet-src">Current net</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">chingri</span></div>
+        <div class="triplet-item"><span class="triplet-src">Current net</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">bagda pl</span></div>
+        <div class="triplet-item"><span class="triplet-src">mid-sized mechanized boats</span><span class="triplet-rel-q">POWERED_BY</span><span class="triplet-tgt">engines</span></div>
+        <div class="triplet-item"><span class="triplet-src">small mechanized boats</span><span class="triplet-rel-q">POWERED_BY</span><span class="triplet-tgt">engines</span></div>
+        <div class="triplet-item"><span class="triplet-src">trawlers</span><span class="triplet-rel-q">POWERED_BY</span><span class="triplet-tgt">engines</span></div>
+        <div class="triplet-item"><span class="triplet-src">riverine fisheries community</span><span class="triplet-rel-q">LOCATED_IN</span><span class="triplet-tgt">Meghna</span></div>
+        <div class="triplet-item"><span class="triplet-src">low income</span><span class="triplet-rel-q">AFFECTS</span><span class="triplet-tgt">riverine fisheries community</span></div>
+        <div class="triplet-item"><span class="triplet-src">illiteracy</span><span class="triplet-rel-q">AFFECTS</span><span class="triplet-tgt">riverine fisheries community</span></div>
+        <div class="triplet-item"><span class="triplet-src">lack of alternative career</span><span class="triplet-rel-q">AFFECTS</span><span class="triplet-tgt">riverine fisheries community</span></div>
+        <div class="triplet-item"><span class="triplet-src">loan facilities</span><span class="triplet-rel-q">PROVIDED_TO</span><span class="triplet-tgt">fisher</span></div>
+        <div class="triplet-item"><span class="triplet-src">high interest rate</span><span class="triplet-rel-q">ASSOCIATED_WITH</span><span class="triplet-tgt">loan facilities</span></div>
+        <div class="triplet-item"><span class="triplet-src">lack of funding</span><span class="triplet-rel-q">AFFECTS</span><span class="triplet-tgt">fisher</span></div>
+        <div class="triplet-item"><span class="triplet-src">growing fishing pressure</span><span class="triplet-rel-q">AFFECTS</span><span class="triplet-tgt">fisher</span></div>
+      </div><!-- end tab-q1 -->
+      <div id="tab-q2" class="tab-content">
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem;">Most comprehensive output across all models (182 triplets, 21 rel types). Covers: gear taxonomy, ban periods, dadon credit network, species found in Meghna, climate threats (floods/cyclones/storms), microfinance programs (Grameen, BRAC, proshika), marketing chain (fishers&rarr;aratdars), and the full Bangladesh river network.</div>
+        <div style="columns:2;column-gap:1rem;">
+          <div class="triplet-item"><span class="triplet-src">meghna river</span><span class="triplet-rel-q">OCCURS_IN</span><span class="triplet-tgt">bhola district</span></div>
+          <div class="triplet-item"><span class="triplet-src">drift gill net</span><span class="triplet-rel-q">DEPLOYED_IN</span><span class="triplet-tgt">meghna river</span></div>
+          <div class="triplet-item"><span class="triplet-src">drift gill net</span><span class="triplet-rel-q">OPERATED_BY</span><span class="triplet-tgt">riverine fishers</span></div>
+          <div class="triplet-item"><span class="triplet-src">mechanized boat</span><span class="triplet-rel-q">HAS_ATTRIBUTE</span><span class="triplet-tgt">16&ndash;40 hp</span></div>
+          <div class="triplet-item"><span class="triplet-src">deeper river channels</span><span class="triplet-rel-q">HAS_ATTRIBUTE</span><span class="triplet-tgt">30&ndash;80m depth</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-q">BORROWS_FROM</span><span class="triplet-tgt">moneylender</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverine fishers</span><span class="triplet-rel-q">BORROWS_FROM</span><span class="triplet-tgt">informal loans</span></div>
+          <div class="triplet-item"><span class="triplet-src">hilsa</span><span class="triplet-rel-q">FOUND_IN</span><span class="triplet-tgt">meghna river</span></div>
+          <div class="triplet-item"><span class="triplet-src">poa</span><span class="triplet-rel-q">FOUND_IN</span><span class="triplet-tgt">meghna river</span></div>
+          <div class="triplet-item"><span class="triplet-src">taposhi</span><span class="triplet-rel-q">FOUND_IN</span><span class="triplet-tgt">meghna river</span></div>
+          <div class="triplet-item"><span class="triplet-src">bata</span><span class="triplet-rel-q">FOUND_IN</span><span class="triplet-tgt">meghna river</span></div>
+          <div class="triplet-item"><span class="triplet-src">pangas</span><span class="triplet-rel-q">FOUND_IN</span><span class="triplet-tgt">meghna river</span></div>
+          <div class="triplet-item"><span class="triplet-src">burhanuddin upazila</span><span class="triplet-rel-q">OCCURS_IN</span><span class="triplet-tgt">bhola district</span></div>
+          <div class="triplet-item"><span class="triplet-src">daulatkhan upazila</span><span class="triplet-rel-q">OCCURS_IN</span><span class="triplet-tgt">bhola district</span></div>
+          <div class="triplet-item"><span class="triplet-src">tazimuddin upazila</span><span class="triplet-rel-q">OCCURS_IN</span><span class="triplet-tgt">bhola district</span></div>
+          <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel-q">BANNED_DURING</span><span class="triplet-tgt">22-day mother hilsa ban</span></div>
+          <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel-q">BANNED_DURING</span><span class="triplet-tgt">65-day marine ban</span></div>
+          <div class="triplet-item"><span class="triplet-src">long-distance mechanized fisher</span><span class="triplet-rel-q">BORROWS_FROM</span><span class="triplet-tgt">dadon system</span></div>
+          <div class="triplet-item"><span class="triplet-src">drift gill nets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">hilsa</span></div>
+          <div class="triplet-item"><span class="triplet-src">drift gill nets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">lakha</span></div>
+          <div class="triplet-item"><span class="triplet-src">drift gill nets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">surma</span></div>
+          <div class="triplet-item"><span class="triplet-src">vasa jal</span><span class="triplet-rel-q">PART_OF</span><span class="triplet-tgt">drift gill nets</span></div>
+          <div class="triplet-item"><span class="triplet-src">khuta jal</span><span class="triplet-rel-q">PART_OF</span><span class="triplet-tgt">drift gill nets</span></div>
+          <div class="triplet-item"><span class="triplet-src">set bagnets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">tuler dari</span></div>
+          <div class="triplet-item"><span class="triplet-src">set bagnets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">loitta</span></div>
+          <div class="triplet-item"><span class="triplet-src">set bagnets</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">chingri &amp; kajoli</span></div>
+          <div class="triplet-item"><span class="triplet-src">behundi jal</span><span class="triplet-rel-q">PART_OF</span><span class="triplet-tgt">set bagnets</span></div>
+          <div class="triplet-item"><span class="triplet-src">sutar jal</span><span class="triplet-rel-q">PART_OF</span><span class="triplet-tgt">current net</span></div>
+          <div class="triplet-item"><span class="triplet-src">current net</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">chingri</span></div>
+          <div class="triplet-item"><span class="triplet-src">current net</span><span class="triplet-rel-q">CATCHES</span><span class="triplet-tgt">bagda</span></div>
+          <div class="triplet-item"><span class="triplet-src">dadon system</span><span class="triplet-rel-q">SUPPLIED_BY</span><span class="triplet-tgt">aratdars</span></div>
+          <div class="triplet-item"><span class="triplet-src">dadon system</span><span class="triplet-rel-q">SUPPLIED_BY</span><span class="triplet-tgt">moneylenders</span></div>
+          <div class="triplet-item"><span class="triplet-src">dadon system</span><span class="triplet-rel-q">CAUSED_BY</span><span class="triplet-tgt">debt</span></div>
+          <div class="triplet-item"><span class="triplet-src">dadon system</span><span class="triplet-rel-q">RELATED</span><span class="triplet-tgt">informal credit</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishers</span><span class="triplet-rel-q">BORROWS_FROM</span><span class="triplet-tgt">mohajons</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishers</span><span class="triplet-rel-q">BORROWS_FROM</span><span class="triplet-tgt">ngos</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishers</span><span class="triplet-rel-q">SELLS_TO</span><span class="triplet-tgt">aratdars</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishers</span><span class="triplet-rel-q">USED_FOR</span><span class="triplet-tgt">net manufacturing</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishers</span><span class="triplet-rel-q">USED_FOR</span><span class="triplet-tgt">boat manufacturing</span></div>
+          <div class="triplet-item"><span class="triplet-src">microfinance programs</span><span class="triplet-rel-q">RELATED</span><span class="triplet-tgt">grameen bank</span></div>
+          <div class="triplet-item"><span class="triplet-src">microfinance programs</span><span class="triplet-rel-q">RELATED</span><span class="triplet-tgt">brac</span></div>
+          <div class="triplet-item"><span class="triplet-src">microfinance programs</span><span class="triplet-rel-q">RELATED</span><span class="triplet-tgt">proshika</span></div>
+          <div class="triplet-item"><span class="triplet-src">microfinance programs</span><span class="triplet-rel-q">RELATED</span><span class="triplet-tgt">coast trust</span></div>
+          <div class="triplet-item"><span class="triplet-src">floods</span><span class="triplet-rel-q">THREATENS</span><span class="triplet-tgt">fishing community</span></div>
+          <div class="triplet-item"><span class="triplet-src">cyclones</span><span class="triplet-rel-q">THREATENS</span><span class="triplet-tgt">fishing community</span></div>
+          <div class="triplet-item"><span class="triplet-src">cyclones</span><span class="triplet-rel-q">DAMAGES</span><span class="triplet-tgt">gear &amp; crafts</span></div>
+          <div class="triplet-item"><span class="triplet-src">storms</span><span class="triplet-rel-q">DAMAGES</span><span class="triplet-tgt">fishing gear</span></div>
+          <div class="triplet-item"><span class="triplet-src">riverbank erosion</span><span class="triplet-rel-q">THREATENS</span><span class="triplet-tgt">fishing community</span></div>
+          <div class="triplet-item"><span class="triplet-src">storm surges</span><span class="triplet-rel-q">THREATENS</span><span class="triplet-tgt">fishing community</span></div>
+          <div class="triplet-item"><span class="triplet-src">water logging</span><span class="triplet-rel-q">THREATENS</span><span class="triplet-tgt">fishing community</span></div>
+          <div class="triplet-item"><span class="triplet-src">fishing pressure</span><span class="triplet-rel-q">DAMAGES</span><span class="triplet-tgt">marine resources</span></div>
+          <div class="triplet-item"><span class="triplet-src">daily fisher</span><span class="triplet-rel-q">FISHING_TOOL</span><span class="triplet-tgt">current net</span></div>
+          <div class="triplet-item"><span class="triplet-src">daily fisher</span><span class="triplet-rel-q">FISHING_TOOL</span><span class="triplet-tgt">drift gill nets</span></div>
+          <div class="triplet-item"><span class="triplet-src">non-mechanized boats</span><span class="triplet-rel-q">OPERATED_BY</span><span class="triplet-tgt">daily fisher</span></div>
+          <div class="triplet-item"><span class="triplet-src">mid-sized mechanized boats</span><span class="triplet-rel-q">OPERATED_BY</span><span class="triplet-tgt">long-distance fisher</span></div>
+          <div class="triplet-item"><span class="triplet-src">trawlers</span><span class="triplet-rel-q">OPERATED_BY</span><span class="triplet-tgt">long-distance fisher</span></div>
+          <div class="triplet-item"><span class="triplet-src">daily fishing</span><span class="triplet-rel-q">OCCURS_IN</span><span class="triplet-tgt">peak season</span></div>
+          <div class="triplet-item"><span class="triplet-src">daily fishing</span><span class="triplet-rel-q">OCCURS_IN</span><span class="triplet-tgt">off season</span></div>
+          <div class="triplet-item"><span class="triplet-src">boat</span><span class="triplet-rel-q">SUPPLIED_BY</span><span class="triplet-tgt">dadon</span></div>
+          <div class="triplet-item"><span class="triplet-src">loan facilities</span><span class="triplet-rel-q">SUPPLIED_BY</span><span class="triplet-tgt">dadondar</span></div>
+        </div>
+        <div style="text-align:center;margin-top:.5rem;font-size:.75rem;color:var(--muted);">+ 128 more triplets covering Bangladesh river network, traditional communities, haor fishers, and inland fishery systems.</div>
+      </div><!-- end tab-q2 -->
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<div class="section-header">
+  <h2>Key Relationship Alignment Table</h2>
+  <span class="pill pill-compare">All Models Compared</span>
+</div>
+<div class="full-panel">
+  <div class="panel-head">
+    <h3>Critical fact-relationship matching &mdash; Manual vs Mistral 24b vs Qwen 3.6</h3>
+    <span class="count-badge">15 key facts</span>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th style="width:24%">Manual Fact</th>
+          <th style="width:17%">Manual Relationship</th>
+          <th style="width:9%">M&nbsp;P1</th>
+          <th style="width:9%">M&nbsp;P2</th>
+          <th style="width:9%">M&nbsp;P3</th>
+          <th style="width:9%">Qwen&nbsp;P1</th>
+          <th style="width:13%">Qwen&nbsp;P2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="match"><td>Drift gill nets (vasa/khuta jal) &rarr; Hilsa, Laksha, Surma</td><td><code style="font-size:10px;">[:targets] Fish types</code></td><td><span class="partial">~</span></td><td><span class="cross">&ndash;</span></td><td><span class="partial">~</span> BELONGS_TO</td><td><span class="check">&#10003;</span> CATCHES</td><td><span class="check">&#10003;</span> CATCHES+AKA</td></tr>
+        <tr><td>Set bagnets (behundijal) &rarr; loitta, chingri, kajoli</td><td><code style="font-size:10px;">[:used_for] Small species</code></td><td><span class="check">&#10003;</span></td><td><span class="cross">&ndash;</span></td><td><span class="partial">~</span></td><td><span class="check">&#10003;</span> CATCHES</td><td><span class="check">&#10003;</span> CATCHES</td></tr>
+        <tr class="match"><td>Fishing depth 30&ndash;80m</td><td><code style="font-size:10px;">[:range] 30&ndash;80m</code></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span> HAS_ATTRIBUTE</td><td><span class="cross">&ndash;</span></td></tr>
+        <tr><td>Fishers depend on Dadon (informal credit)</td><td><code style="font-size:10px;">[:depends on] Dadon</code></td><td><span class="check">&#10003;</span></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> BORROWS_FROM</td><td><span class="partial">~</span> PROVIDED_TO</td></tr>
+        <tr class="match"><td>22-day hilsa ban &amp; 65-day marine ban</td><td><code style="font-size:10px;">[:restricted_by] Bans</code></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span> BANNED_DURING</td><td><span class="cross">&ndash;</span></td></tr>
+        <tr><td>Mechanized boats 16&ndash;40 HP</td><td><code style="font-size:10px;">[:enables] Deep fishing</code></td><td><span class="partial">~</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> HAS</td><td><span class="check">&#10003;</span> HAS_ATTRIBUTE</td><td><span class="partial">~</span> POWERED_BY</td></tr>
+        <tr class="match"><td>Low income / illiteracy affects community</td><td><code style="font-size:10px;">Socio-economic pressure</code></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="partial">~</span> THREATENS</td><td><span class="check">&#10003;</span> AFFECTS (explicit)</td></tr>
+        <tr><td>Cyclones/storms threaten fishing community</td><td><code style="font-size:10px;">Climate disasters</code></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> THREATENS+DAMAGES</td><td><span class="cross">&ndash;</span></td></tr>
+        <tr class="match"><td>NGO loan system (Grameen, BRAC, proshika)</td><td><code style="font-size:10px;">[:receives] Loan from NGO</code></td><td><span class="check">&#10003;</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td><td><span class="check">&#10003;</span> BORROWS_FROM+RELATED</td><td><span class="partial">~</span> PROVIDED_TO</td></tr>
+        <tr><td>Fishermen reside in tin houses (93%)</td><td><code style="font-size:10px;">[:type] Tin shed &rarr; Poverty</code></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> RESIDES_IN</td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td></tr>
+        <tr class="match"><td>Bhola upazila geography (Burhanuddin, Daulatkhan, Tazimuddin)</td><td><code style="font-size:10px;">Geographic nesting</code></td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span> PART_OF</td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> OCCURS_IN</td><td><span class="cross">&ndash;</span></td></tr>
+        <tr><td>Fishers sell to aratdars (middlemen)</td><td><code style="font-size:10px;">Marketing chain</code></td><td><span class="cross">&ndash;</span></td><td><span class="partial">~</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> SELLS_TO</td><td><span class="cross">&ndash;</span></td></tr>
+        <tr class="match"><td>Species in Meghna: hilsa, poa, taposhi, bata, pangas</td><td><code style="font-size:10px;">Ecological inventory</code></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> FOUND_IN</td><td><span class="cross">&ndash;</span></td></tr>
+        <tr><td>Daily fisher uses current net, drift gill nets</td><td><code style="font-size:10px;">Tool assignment</code></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> FISHING_TOOL</td><td><span class="partial">~</span> FISH_IN only</td></tr>
+        <tr class="match"><td>Lack of alternative career affects fisher</td><td><code style="font-size:10px;">Occupational trap</code></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="cross">&ndash;</span></td><td><span class="check">&#10003;</span> AFFECTS (explicit)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="padding:.8rem 1.3rem;border-top:1px solid var(--border);display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted);">
+    <span><strong>M P1&ndash;P3</strong> = Mistral 24b &nbsp;|&nbsp; <strong>Q P1&ndash;P2</strong> = Qwen 3.6</span>
+    <span><span class="check">&#10003;</span> Direct match</span>
+    <span><span class="partial">~</span> Partial / approximate</span>
+    <span><span class="cross">&ndash;</span> Not captured</span>
+  </div>
+</div>
+
+<div class="section-header">
+  <h2>Key Observations</h2>
+  <span class="pill pill-compare">Research Findings</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-bottom:2rem;">
+  <div class="panel">
+    <div class="panel-head"><h3>Prompt 1 &ndash; Strengths</h3><span class="model-badge mistral">Mistral</span></div>
+    <div class="panel-body" style="font-size:.84rem;line-height:1.7;color:var(--sub);"><p>Strong on fishing <strong>tool types</strong> and geographic sub-locations (Burhanuddin, Daulatkhan, Tazimuddin). Correctly identified Dadon dependency. Misclassified tube-well as a fishing tool. Missed depth ranges and ban seasons.</p></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Prompt 2 &ndash; Strengths</h3><span class="model-badge mistral">Mistral</span></div>
+    <div class="panel-body" style="font-size:.84rem;line-height:1.7;color:var(--sub);"><p>Highest structural diversity (14 rel types). Best at <strong>geographic and community structure</strong> (PART_OF, LOCATED_IN, PERFORMS, RESIDES_IN). Missed all fishing-specific technical details and ban periods.</p></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Prompt 3 &ndash; Strengths</h3><span class="model-badge mistral">Mistral</span></div>
+    <div class="panel-body" style="font-size:.84rem;line-height:1.7;color:var(--sub);"><p>Best technical data: <strong>depth (30&ndash;80m), HP attributes, ban durations (22/65-day)</strong>, local gear taxonomy (vasa, khuta jal, behundijal, sutar jal). Missed socio-economic and climate facts.</p></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Prompt 2 &ndash; Strengths</h3><span class="model-badge qwen">Qwen 3.6</span></div>
+    <div class="panel-body" style="font-size:.84rem;line-height:1.7;color:var(--sub);"><p>Most complete output across all models (182 triplets, 21 rel types). Uniquely captured: <strong>species inventory (FOUND_IN)</strong> for hilsa/poa/taposhi/bata/pangas, cyclone/storm/flood THREATENS+DAMAGES chains, full dadon&ndash;aratdar credit network, named microfinance programs (Grameen, BRAC, proshika, Coast Trust), BANNED_DURING for both ban seasons, fisher&rarr;aratdar SELLS_TO marketing chain, and peer boat-type operator assignments. Demonstrates Qwen's superior output with richer prompting.</p></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Prompt 1 &ndash; Strengths</h3><span class="model-badge qwen">Qwen 3.6</span></div>
+    <div class="panel-body" style="font-size:.84rem;line-height:1.7;color:var(--sub);"><p>Uniquely captured <strong>socio-economic stressor relationships</strong> (low income AFFECTS, illiteracy AFFECTS, lack of alternative career AFFECTS) absent from all Mistral runs. Used ALSO_KNOWN_AS to link local gear names. Relationship vocabulary is more <strong>semantic and impact-oriented</strong> vs. Mistral's structural approach.</p></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Gaps &amp; Model Comparison</h3></div>
+    <div class="panel-body" style="font-size:.84rem;line-height:1.7;color:var(--sub);"><p>No model captured: child labor causality, healthcare informality, 70% disaster-migration link, or asset-selling coping strategies. <strong>Qwen P2 + Qwen P1 together cover the most ground</strong> across all outputs, with Mistral P3 contributing unique technical depth (depth/HP/ban data). A Qwen P2 + Mistral P3 ensemble would likely achieve the highest overall fact recall from the manual baseline.</p></div>
+  </div>
+</div>
 
 </main>
-
 <footer class="site-footer">
-  <b>Bhola River Fishing Community Research</b> · Meghna River, Bangladesh · Manual vs LLM Knowledge Graph Extraction Comparison
+  <b>Bhola River Fishing Community Research</b> &middot; Meghna River, Bangladesh &middot; Manual vs Mistral 24b vs Qwen 3.6 Knowledge Graph Extraction Comparison
 </footer>
-
 <script>
-function switchTab(btn, tabId) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+function switchTab(btn, tabId, prefix) {
+  var p = prefix === 'm' ? 'tab-m' : 'tab-q';
+  document.querySelectorAll('[id^="' + p + '"]').forEach(function(t){ t.classList.remove('active'); });
+  var parent = document.getElementById('model-' + (prefix === 'm' ? 'mistral' : 'qwen'));
+  parent.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
   btn.classList.add('active');
   document.getElementById(tabId).classList.add('active');
 }
+function switchModel(modelId, btn) {
+  document.querySelectorAll('.model-section').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.model-toggle-btn').forEach(function(b){ b.classList.remove('active-mistral','active-qwen'); });
+  document.getElementById('model-' + modelId).classList.add('active');
+  btn.classList.add('active-' + modelId);
+}
+window.addEventListener('DOMContentLoaded', function() {
+  var tLabels = ['Manual\nLifestyle','Manual\nFishing','Mistral\nP1','Mistral\nP2','Mistral\nP3','Qwen\nP1','Qwen\nP2'];
+  var tData   = [17, 18, 19, 25, 22, 27, 182];
+  var tColors = ['#0e4f7a','#1d7a8a','#c8845a','#b06020','#8a4510','#7a4db5','#5a2d9a'];
+  new Chart(document.getElementById('tripletChart'), {
+    type: 'bar',
+    data: { labels: tLabels, datasets: [{ data: tData, backgroundColor: tColors, borderRadius: 5, borderSkipped: false }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#6b8094' } },
+                y: { grid: { color: '#e8eef4' }, ticks: { font: { size: 11 }, color: '#6b8094' }, beginAtZero: true } } }
+  });
+  var rLabels = ['Manual\n(est.)','Mistral\nP1','Mistral\nP2','Mistral\nP3','Qwen\nP1','Qwen\nP2'];
+  var rData   = [12, 5, 14, 11, 8, 21];
+  var rColors = ['#0e4f7a','#c8845a','#b06020','#8a4510','#7a4db5','#5a2d9a'];
+  new Chart(document.getElementById('relChart'), {
+    type: 'bar',
+    data: { labels: rLabels, datasets: [{ data: rData, backgroundColor: rColors, borderRadius: 5, borderSkipped: false }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#6b8094' } },
+                y: { grid: { color: '#e8eef4' }, ticks: { font: { size: 11 }, color: '#6b8094' }, beginAtZero: true, max: 25 } } }
+  });
 
-const barColors = ['#0e4f7a','#1d7a8a','#c8845a','#b06020','#8a4510'];
-
-new Chart(document.getElementById('tripletChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Manual\nLifestyle','Manual\nFishing','LLM\nApr 25','LLM\nApr 26','LLM M1'],
-    datasets: [{
-      label: 'Triplets',
-      data: [17, 18, 19, 25, 22],
-      backgroundColor: barColors,
-      borderRadius: 5,
-      borderSkipped: false,
-    }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#6b8094' } },
-      y: { grid: { color: '#e8eef4' }, ticks: { font: { size: 11 }, color: '#6b8094' }, beginAtZero: true, max: 30 }
+  // Accuracy Radar Chart
+  new Chart(document.getElementById('accuracyRadar'), {
+    type: 'radar',
+    data: {
+      labels: ['Accuracy', 'Precision', 'Recall', 'Rel. Diversity', 'Coverage'],
+      datasets: [
+        { label: 'Mistral P1', data: [33, 26, 14, 24, 30], borderColor: '#c8845a', backgroundColor: 'rgba(200,132,90,0.1)', pointBackgroundColor: '#c8845a', borderWidth: 1.5 },
+        { label: 'Mistral P2', data: [20, 12, 9, 67, 40], borderColor: '#b06020', backgroundColor: 'rgba(176,96,32,0.1)', pointBackgroundColor: '#b06020', borderWidth: 1.5 },
+        { label: 'Mistral P3', data: [30, 21, 13, 52, 35], borderColor: '#8a4510', backgroundColor: 'rgba(138,69,16,0.08)', pointBackgroundColor: '#8a4510', borderWidth: 1.5 },
+        { label: 'Qwen P1',   data: [40, 22, 17, 38, 45], borderColor: '#7a4db5', backgroundColor: 'rgba(122,77,181,0.1)', pointBackgroundColor: '#7a4db5', borderWidth: 1.5 },
+        { label: 'Qwen P2',   data: [83, 7, 36, 100, 75], borderColor: '#5a2d9a', backgroundColor: 'rgba(90,45,154,0.12)', pointBackgroundColor: '#5a2d9a', borderWidth: 2 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 8 } } },
+      scales: { r: { min: 0, max: 100, ticks: { font: { size: 9 }, stepSize: 25, color: '#6b8094' }, grid: { color: '#e8eef4' }, pointLabels: { font: { size: 10 }, color: '#3a5068' } } }
     }
-  }
-});
-
-new Chart(document.getElementById('relChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Manual\n(est.)','LLM\nApr 25','LLM\nApr 26','LLM M1'],
-    datasets: [{
-      label: 'Rel types',
-      data: [12, 5, 14, 11],
-      backgroundColor: ['#0e4f7a','#c8845a','#b06020','#8a4510'],
-      borderRadius: 5,
-      borderSkipped: false,
-    }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#6b8094' } },
-      y: { grid: { color: '#e8eef4' }, ticks: { font: { size: 11 }, color: '#6b8094' }, beginAtZero: true, max: 16 }
-    }
-  }
+  });
 });
 </script>
 </body>
